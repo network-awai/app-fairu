@@ -1,0 +1,1 @@
+{"identifier":"fairu-local","description":"App-scoped local state and the allowlisted Awai OPEN_OBJECT intent only; no external network, filesystem, installer or shell permissions.","windows":["main"],"permissions":["allow-awai-host-info","allow-awai-open-object","allow-awai-pending-open"]}
