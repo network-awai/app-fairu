@@ -1,0 +1,120 @@
+{
+ "app": "network.awai.fairu",
+ "steps": [
+  {
+   "launch": "main"
+  },
+  {
+   "wait": 1500
+  },
+  {
+   "shot": "browse-empty"
+  },
+  {
+   "tap": {
+    "label": "管理",
+    "role": "nav"
+   }
+  },
+  {
+   "tap": {
+    "text": "サンプルを入れる"
+   }
+  },
+  {
+   "wait": 1500
+  },
+  {
+   "shot": "manage-sample"
+  },
+  {
+   "tap": {
+    "label": "閲覧",
+    "role": "nav"
+   }
+  },
+  {
+   "waitFor": {
+    "text": "Internal storage"
+   }
+  },
+  {
+   "shot": "browse"
+  },
+  {
+   "tap": {
+    "text": "Internal storage"
+   }
+  },
+  {
+   "tap": {
+    "text": "Download"
+   }
+  },
+  {
+   "waitFor": {
+    "text": "sample-clip.mp4"
+   }
+  },
+  {
+   "shot": "folder-download"
+  },
+  {
+   "tap": {
+    "text": "sample-clip.mp4"
+   }
+  },
+  {
+   "wait": 1000
+  },
+  {
+   "shot": "entry-detail"
+  },
+  {
+   "back": true
+  },
+  {
+   "back": true
+  },
+  {
+   "back": true
+  },
+  {
+   "tap": {
+    "label": "整理",
+    "role": "nav"
+   }
+  },
+  {
+   "wait": 1200
+  },
+  {
+   "shot": "clean-duplicates-large"
+  },
+  {
+   "tap": {
+    "label": "ゴミ箱",
+    "role": "nav"
+   }
+  },
+  {
+   "wait": 1200
+  },
+  {
+   "shot": "trash"
+  },
+  {
+   "launch": "network.awai.intent.action.OPEN_OBJECT",
+   "extras": {
+    "objectType": "File",
+    "primaryKey": "fil-photo"
+   }
+  },
+  {
+   "wait": 1500
+  },
+  {
+   "shot": "opened-from-drive"
+  }
+ ]
+}
