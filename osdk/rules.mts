@@ -19,7 +19,8 @@ export interface ConsentRule {
   readonly audienceParam: string;
   readonly impact: Readonly<Record<string, ImpactScope>>;
   readonly reversible: boolean;
-  readonly personalData: boolean;
+  /** Fixed for the action, or read from the boolean `containsPersonalData` parameter (absent = true, fail closed). */
+  readonly personalData: boolean | "fromParam";
 }
 
 export interface ActionRule {
@@ -44,9 +45,21 @@ export interface ActionRule {
   readonly clear?: readonly string[];
   /** Fields set to the execution time unless a parameter provides them. */
   readonly stampNow?: readonly string[];
-  /** Create a record from an existing one: `param` names the source primary key. */
-  readonly copyFrom?: { readonly param: string; readonly fields: readonly string[] };
+  /**
+   * Copy fields from an existing object: `param` names its primary key, in
+   * `objectType` (default: the action's own object type).
+   */
+  readonly copyFrom?: { readonly param: string; readonly objectType?: string; readonly fields: readonly string[] };
   readonly consent?: ConsentRule;
+  /**
+   * After a successful create or modify, update the object `keyField` points
+   * to: each target field takes the value of a field of the new record.
+   */
+  readonly alsoModify?: {
+    readonly objectType: string;
+    readonly keyField: string;
+    readonly fields: Readonly<Record<string, string>>;
+  };
 }
 
 export interface GuardContext {
@@ -70,4 +83,5 @@ export const ENVELOPE_PARAMS = [
   "consentReceiptId",
   "consentScope",
   "actor",
+  "containsPersonalData",
 ] as const;

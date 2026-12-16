@@ -52,7 +52,7 @@ const FORBIDDEN_CREDENTIAL_KEYS = new Set([
 ]);
 
 const GOVERNANCE_FIELDS = new Set(["egressPermitted", "executionMode", "validationDigest", "governanceStatus"]);
-const CONSENT_FIELDS = new Set(["consentReceiptId", "consentScope", "actor"]);
+const CONSENT_FIELDS = new Set(["consentReceiptId", "consentScope", "actor", "containsPersonalData"]);
 
 export { $Actions, $Interfaces, $Objects, $Queries, $ontologyRid };
 
@@ -187,8 +187,9 @@ export function createDomainOsdkRuntime(options: RuntimeOptions = {}) {
     let source: StoredRecord | undefined;
     if (rule.copyFrom) {
       const sourcePk = params[rule.copyFrom.param];
-      source = typeof sourcePk === "string" ? store.get(sourcePk) : undefined;
-      if (!source) return { ok: false, reason: `No ${rule.objectType} to copy with ${rule.primaryKey}=${String(sourcePk)}` };
+      const sourceType = rule.copyFrom.objectType ?? rule.objectType;
+      source = typeof sourcePk === "string" ? get(sourceType, sourcePk) : undefined;
+      if (!source) return { ok: false, reason: `No ${sourceType} to copy from: ${rule.copyFrom.param}=${String(sourcePk)}` };
     }
 
     const recordedAt = now();
@@ -235,7 +236,7 @@ export function createDomainOsdkRuntime(options: RuntimeOptions = {}) {
         reversible: rule.consent.reversible,
         impactScope,
         externalTransmission: impactScope === "named-recipients" || impactScope === "public",
-        personalData: rule.consent.personalData,
+        personalData: rule.consent.personalData === "fromParam" ? params.containsPersonalData !== false : rule.consent.personalData,
       });
       const consentError = checkConsent(decision, params);
       if (consentError) return { ok: false, reason: consentError };
@@ -277,6 +278,13 @@ export function createDomainOsdkRuntime(options: RuntimeOptions = {}) {
       updatedAt: recordedAt,
     };
     store.set(pkVal, record);
+    if (rule.alsoModify) {
+      const target = get(rule.alsoModify.objectType, String(record[rule.alsoModify.keyField]));
+      if (target) {
+        for (const [targetField, sourceField] of Object.entries(rule.alsoModify.fields)) target[targetField] = record[sourceField];
+        target.updatedAt = recordedAt;
+      }
+    }
     receipts.push(receipt);
     return { ok: true, receipt, record };
   }
