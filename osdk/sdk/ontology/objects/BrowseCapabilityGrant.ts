@@ -1,7 +1,7 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
-import type { SourceProvider } from './SourceProvider.js';
+import type { BrowseEntry } from './BrowseEntry.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -17,29 +17,34 @@ import type {
 
 export namespace BrowseCapabilityGrant {
   export type PropertyKeys =
-    | 'capabilityName'
+    | 'canonicalTargetId'
     | 'createdAt'
     | 'egressPermitted'
+    | 'entryId'
     | 'executionMode'
     | 'governanceStatus'
-    | 'grantedScope'
+    | 'grantExpiresAt'
     | 'grantId'
-    | 'grantStatus'
-    | 'issuedAt'
+    | 'grantIssuedAt'
+    | 'grantRevoked'
+    | 'grantScopePath'
+    | 'grantSessionToken'
+    | 'ontologyVerificationState'
+    | 'repositoryAnchorId'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly authorizedProviders: SourceProvider.ObjectSet;
+    readonly authorizingGrant: $SingleLinkAccessor<BrowseEntry>;
   }
 
   export interface Props {
     /**
      *   property status: active
      *
-     *   display name: 'CapabilityName'
+     *   display name: 'CanonicalTargetId'
      */
-    readonly capabilityName: $PropType['string'] | undefined;
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -55,6 +60,12 @@ export namespace BrowseCapabilityGrant {
     /**
      *   property status: active
      *
+     *   display name: 'EntryId'
+     */
+    readonly entryId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
      *   display name: 'ExecutionMode'
      */
     readonly executionMode: $PropType['string'] | undefined;
@@ -67,9 +78,9 @@ export namespace BrowseCapabilityGrant {
     /**
      *   property status: active
      *
-     *   display name: 'GrantedScope'
+     *   display name: 'GrantExpiresAt'
      */
-    readonly grantedScope: $PropType['string'] | undefined;
+    readonly grantExpiresAt: $PropType['timestamp'] | undefined;
     /**
      *   property status: active
      *
@@ -79,15 +90,39 @@ export namespace BrowseCapabilityGrant {
     /**
      *   property status: active
      *
-     *   display name: 'GrantStatus'
+     *   display name: 'GrantIssuedAt'
      */
-    readonly grantStatus: $PropType['string'] | undefined;
+    readonly grantIssuedAt: $PropType['timestamp'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'IssuedAt'
+     *   display name: 'GrantRevoked'
      */
-    readonly issuedAt: $PropType['timestamp'] | undefined;
+    readonly grantRevoked: $PropType['boolean'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'GrantScopePath'
+     */
+    readonly grantScopePath: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'GrantSessionToken'
+     */
+    readonly grantSessionToken: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'OntologyVerificationState'
+     */
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RepositoryAnchorId'
+     */
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -130,7 +165,7 @@ export interface BrowseCapabilityGrant extends $ObjectTypeDefinition {
     strictProps: BrowseCapabilityGrant.StrictProps;
     requiredProps: 'grantId';
     apiName: 'BrowseCapabilityGrant';
-    description: 'A host-supplied fs/browse capability grant that authorizes a browse-fn to access a directory tree.';
+    description: 'A grant that authorizes a specific browse session to spend an fs/browse capability against a source provider under a confinement policy.';
     displayName: 'Browse Capability Grant';
     icon: {
       type: 'blueprint';
@@ -139,13 +174,13 @@ export interface BrowseCapabilityGrant extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      authorizedProviders: $ObjectMetadata.Link<SourceProvider, true>;
+      authorizingGrant: $ObjectMetadata.Link<BrowseEntry, false>;
     };
     pluralDisplayName: '';
     primaryKeyApiName: 'grantId';
@@ -154,9 +189,9 @@ export interface BrowseCapabilityGrant extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'CapabilityName'
+       *   display name: 'CanonicalTargetId'
        */
-      capabilityName: $PropertyDef<'string', 'nullable', 'single'>;
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -172,6 +207,12 @@ export interface BrowseCapabilityGrant extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
+       *   display name: 'EntryId'
+       */
+      entryId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
        *   display name: 'ExecutionMode'
        */
       executionMode: $PropertyDef<'string', 'nullable', 'single'>;
@@ -184,9 +225,9 @@ export interface BrowseCapabilityGrant extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'GrantedScope'
+       *   display name: 'GrantExpiresAt'
        */
-      grantedScope: $PropertyDef<'string', 'nullable', 'single'>;
+      grantExpiresAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -196,15 +237,39 @@ export interface BrowseCapabilityGrant extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'GrantStatus'
+       *   display name: 'GrantIssuedAt'
        */
-      grantStatus: $PropertyDef<'string', 'nullable', 'single'>;
+      grantIssuedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'IssuedAt'
+       *   display name: 'GrantRevoked'
        */
-      issuedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      grantRevoked: $PropertyDef<'boolean', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'GrantScopePath'
+       */
+      grantScopePath: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'GrantSessionToken'
+       */
+      grantSessionToken: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'OntologyVerificationState'
+       */
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RepositoryAnchorId'
+       */
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *

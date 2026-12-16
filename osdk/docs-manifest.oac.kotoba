@@ -1,0 +1,24 @@
+; Markdown Documentation OaC Manifest for network-awai/app-files
+; Metadata + SHA-256 index only (full-text-held: false, ADR-0093 safe).
+
+(ontology network.awai.appfilesconfinement.docs
+  (:version 1)
+  (:schema-version "kotoba/oac/v1")
+  (:authority "network-awai/app-files")
+  (:imports ["lang/ontology-as-code.kotoba" "west-manifest/docs/process-cycle/ontology/oac/governance-core.kotoba"])
+  (:md-count 2)
+  (:full-text-held false)
+
+  (instance :gov/DocumentationArtifact :md/doc-1
+    (:md/path "README.md")
+    (:md/role :readme)
+    (:md/bytes 4901)
+    (:md/sha256 "923621e879f20dbeb9fbf2d092a57fe526e7e8bf1adad2778a987cd872be86ad"))
+
+  (instance :gov/DocumentationArtifact :md/doc-2
+    (:md/path "docs/files-confinement-aiueos-dapp.md")
+    (:md/role :doc)
+    (:md/bytes 2669)
+    (:md/sha256 "43bd9102b95dd8b4bc3906c2bd9e2652430d8d4c625286e7d7a3624842a9a63a"))
+
+)

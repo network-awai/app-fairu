@@ -17,29 +17,34 @@ import type {
 
 export namespace ConformanceTestSuite {
   export type PropertyKeys =
-    | 'allPassed'
+    | 'canonicalTargetId'
     | 'createdAt'
     | 'egressPermitted'
     | 'executionMode'
     | 'governanceStatus'
-    | 'lastRunAt'
+    | 'ontologyVerificationState'
+    | 'policyId'
+    | 'repositoryAnchorId'
+    | 'suiteAllPassed'
+    | 'suiteCoverageRatio'
     | 'suiteId'
+    | 'suiteLastRunAt'
     | 'suiteName'
-    | 'testCount'
+    | 'suiteTestCount'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly validatedPolicies: ConfinementPolicy.ObjectSet;
+    readonly validatedPolicy: $SingleLinkAccessor<ConfinementPolicy>;
   }
 
   export interface Props {
     /**
      *   property status: active
      *
-     *   display name: 'AllPassed'
+     *   display name: 'CanonicalTargetId'
      */
-    readonly allPassed: $PropType['boolean'] | undefined;
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -67,9 +72,33 @@ export namespace ConformanceTestSuite {
     /**
      *   property status: active
      *
-     *   display name: 'LastRunAt'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly lastRunAt: $PropType['timestamp'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'PolicyId'
+     */
+    readonly policyId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RepositoryAnchorId'
+     */
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'SuiteAllPassed'
+     */
+    readonly suiteAllPassed: $PropType['boolean'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'SuiteCoverageRatio'
+     */
+    readonly suiteCoverageRatio: $PropType['double'] | undefined;
     /**
      *   property status: active
      *
@@ -79,15 +108,21 @@ export namespace ConformanceTestSuite {
     /**
      *   property status: active
      *
+     *   display name: 'SuiteLastRunAt'
+     */
+    readonly suiteLastRunAt: $PropType['timestamp'] | undefined;
+    /**
+     *   property status: active
+     *
      *   display name: 'SuiteName'
      */
     readonly suiteName: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'TestCount'
+     *   display name: 'SuiteTestCount'
      */
-    readonly testCount: $PropType['integer'] | undefined;
+    readonly suiteTestCount: $PropType['integer'] | undefined;
     /**
      *   property status: active
      *
@@ -130,7 +165,7 @@ export interface ConformanceTestSuite extends $ObjectTypeDefinition {
     strictProps: ConformanceTestSuite.StrictProps;
     requiredProps: 'suiteId';
     apiName: 'ConformanceTestSuite';
-    description: 'A kotoba test suite that validates bounded model behavior, confinement parity, and design quality gates.';
+    description: 'A versioned suite of conformance tests (e.g., bounded_conformance.kotoba, confinement_parity_test.cljk) that validates policy enforcement and confinement parity.';
     displayName: 'Conformance Test Suite';
     icon: {
       type: 'blueprint';
@@ -139,13 +174,13 @@ export interface ConformanceTestSuite extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      validatedPolicies: $ObjectMetadata.Link<ConfinementPolicy, true>;
+      validatedPolicy: $ObjectMetadata.Link<ConfinementPolicy, false>;
     };
     pluralDisplayName: '';
     primaryKeyApiName: 'suiteId';
@@ -154,9 +189,9 @@ export interface ConformanceTestSuite extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'AllPassed'
+       *   display name: 'CanonicalTargetId'
        */
-      allPassed: $PropertyDef<'boolean', 'nullable', 'single'>;
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -184,9 +219,33 @@ export interface ConformanceTestSuite extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'LastRunAt'
+       *   display name: 'OntologyVerificationState'
        */
-      lastRunAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'PolicyId'
+       */
+      policyId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RepositoryAnchorId'
+       */
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'SuiteAllPassed'
+       */
+      suiteAllPassed: $PropertyDef<'boolean', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'SuiteCoverageRatio'
+       */
+      suiteCoverageRatio: $PropertyDef<'double', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -196,15 +255,21 @@ export interface ConformanceTestSuite extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
+       *   display name: 'SuiteLastRunAt'
+       */
+      suiteLastRunAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
        *   display name: 'SuiteName'
        */
       suiteName: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'TestCount'
+       *   display name: 'SuiteTestCount'
        */
-      testCount: $PropertyDef<'integer', 'nullable', 'single'>;
+      suiteTestCount: $PropertyDef<'integer', 'nullable', 'single'>;
       /**
        *   property status: active
        *

@@ -3,6 +3,9 @@ import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
 import type { CatalogItem } from './CatalogItem.js';
 import type { SourceProvider } from './SourceProvider.js';
+import type { BrowseCapabilityGrant } from './BrowseCapabilityGrant.js';
+import type { RepositoryAnchor } from './RepositoryAnchor.js';
+import type { SekaiShushuDomain } from './SekaiShushuDomain.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -18,26 +21,44 @@ import type {
 
 export namespace BrowseEntry {
   export type PropertyKeys =
+    | 'canonicalTargetId'
+    | 'catalogItemId'
     | 'createdAt'
     | 'egressPermitted'
     | 'entryId'
+    | 'entryIsHidden'
     | 'entryKind'
     | 'entryModifiedAt'
-    | 'entryName'
     | 'entryPath'
     | 'entrySizeBytes'
     | 'executionMode'
     | 'governanceStatus'
-    | 'providerId'
+    | 'ontologyVerificationState'
+    | 'repositoryAnchorId'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly catalogItems: CatalogItem.ObjectSet;
-    readonly producingProvider: $SingleLinkAccessor<SourceProvider>;
+    readonly authorizedEntries: BrowseCapabilityGrant.ObjectSet;
+    readonly canonicalDomain: $SingleLinkAccessor<SekaiShushuDomain>;
+    readonly promotedCatalogItems: $SingleLinkAccessor<CatalogItem>;
+    readonly providedEntries: SourceProvider.ObjectSet;
+    readonly repositoryAnchor: $SingleLinkAccessor<RepositoryAnchor>;
   }
 
   export interface Props {
+    /**
+     *   property status: active
+     *
+     *   display name: 'CanonicalTargetId'
+     */
+    readonly canonicalTargetId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'CatalogItemId'
+     */
+    readonly catalogItemId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -59,6 +80,12 @@ export namespace BrowseEntry {
     /**
      *   property status: active
      *
+     *   display name: 'EntryIsHidden'
+     */
+    readonly entryIsHidden: $PropType['boolean'] | undefined;
+    /**
+     *   property status: active
+     *
      *   display name: 'EntryKind'
      */
     readonly entryKind: $PropType['string'] | undefined;
@@ -68,12 +95,6 @@ export namespace BrowseEntry {
      *   display name: 'EntryModifiedAt'
      */
     readonly entryModifiedAt: $PropType['timestamp'] | undefined;
-    /**
-     *   property status: active
-     *
-     *   display name: 'EntryName'
-     */
-    readonly entryName: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -101,9 +122,15 @@ export namespace BrowseEntry {
     /**
      *   property status: active
      *
-     *   display name: 'ProviderId'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly providerId: $PropType['string'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RepositoryAnchorId'
+     */
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -146,7 +173,7 @@ export interface BrowseEntry extends $ObjectTypeDefinition {
     strictProps: BrowseEntry.StrictProps;
     requiredProps: 'entryId';
     apiName: 'BrowseEntry';
-    description: 'A single file or directory entry produced by a browse-fn provider, representing one row in a directory listing before catalog transformation.';
+    description: 'A single row produced by an fs/browse provider, representing a file or directory visible to the browsing session before promotion to a catalog item.';
     displayName: 'Browse Entry';
     icon: {
       type: 'blueprint';
@@ -155,19 +182,34 @@ export interface BrowseEntry extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      catalogItems: $ObjectMetadata.Link<CatalogItem, true>;
-      producingProvider: $ObjectMetadata.Link<SourceProvider, false>;
+      authorizedEntries: $ObjectMetadata.Link<BrowseCapabilityGrant, true>;
+      canonicalDomain: $ObjectMetadata.Link<SekaiShushuDomain, false>;
+      promotedCatalogItems: $ObjectMetadata.Link<CatalogItem, false>;
+      providedEntries: $ObjectMetadata.Link<SourceProvider, true>;
+      repositoryAnchor: $ObjectMetadata.Link<RepositoryAnchor, false>;
     };
     pluralDisplayName: '';
     primaryKeyApiName: 'entryId';
     primaryKeyType: 'string';
     properties: {
+      /**
+       *   property status: active
+       *
+       *   display name: 'CanonicalTargetId'
+       */
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'CatalogItemId'
+       */
+      catalogItemId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -189,6 +231,12 @@ export interface BrowseEntry extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
+       *   display name: 'EntryIsHidden'
+       */
+      entryIsHidden: $PropertyDef<'boolean', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
        *   display name: 'EntryKind'
        */
       entryKind: $PropertyDef<'string', 'nullable', 'single'>;
@@ -198,12 +246,6 @@ export interface BrowseEntry extends $ObjectTypeDefinition {
        *   display name: 'EntryModifiedAt'
        */
       entryModifiedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
-       *   display name: 'EntryName'
-       */
-      entryName: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -231,9 +273,15 @@ export interface BrowseEntry extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'ProviderId'
+       *   display name: 'OntologyVerificationState'
        */
-      providerId: $PropertyDef<'string', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RepositoryAnchorId'
+       */
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *

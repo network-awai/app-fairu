@@ -11,11 +11,11 @@ import { $osdkMetadata } from '../../OntologyMetadata.js';
 export namespace runConformanceSuite {
   // Represents the definition of the parameters for the action
   export type ParamsDefinition = {
-    allPassed: {
-      displayName: 'AllPassed';
+    canonicalTargetId: {
+      displayName: 'CanonicalTargetId';
       multiplicity: false;
-      nullable: false;
-      type: 'boolean';
+      nullable: true;
+      type: 'string';
     };
     createdAt: {
       displayName: 'CreatedAt';
@@ -41,11 +41,35 @@ export namespace runConformanceSuite {
       nullable: false;
       type: 'string';
     };
-    lastRunAt: {
-      displayName: 'LastRunAt';
+    ontologyVerificationState: {
+      displayName: 'OntologyVerificationState';
       multiplicity: false;
       nullable: true;
-      type: 'timestamp';
+      type: 'string';
+    };
+    policyId: {
+      displayName: 'PolicyId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    repositoryAnchorId: {
+      displayName: 'RepositoryAnchorId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    suiteAllPassed: {
+      displayName: 'SuiteAllPassed';
+      multiplicity: false;
+      nullable: true;
+      type: 'boolean';
+    };
+    suiteCoverageRatio: {
+      displayName: 'SuiteCoverageRatio';
+      multiplicity: false;
+      nullable: true;
+      type: 'double';
     };
     suiteId: {
       displayName: 'SuiteId';
@@ -53,14 +77,20 @@ export namespace runConformanceSuite {
       nullable: false;
       type: 'string';
     };
+    suiteLastRunAt: {
+      displayName: 'SuiteLastRunAt';
+      multiplicity: false;
+      nullable: false;
+      type: 'timestamp';
+    };
     suiteName: {
       displayName: 'SuiteName';
       multiplicity: false;
       nullable: false;
       type: 'string';
     };
-    testCount: {
-      displayName: 'TestCount';
+    suiteTestCount: {
+      displayName: 'SuiteTestCount';
       multiplicity: false;
       nullable: false;
       type: 'integer';
@@ -80,10 +110,10 @@ export namespace runConformanceSuite {
   };
 
   /**
-   * Executes the kotoba test suite, updating allPassed and lastRunAt based on test results.
+   * Executes all tests in a conformance suite against the current confinement policies and records pass/fail status and coverage.
    */
   export interface Params {
-    readonly allPassed: ActionParam.PrimitiveType<'boolean'>;
+    readonly canonicalTargetId?: ActionParam.PrimitiveType<'string'> | null;
 
     readonly createdAt: ActionParam.PrimitiveType<'timestamp'>;
 
@@ -93,13 +123,23 @@ export namespace runConformanceSuite {
 
     readonly governanceStatus: ActionParam.PrimitiveType<'string'>;
 
-    readonly lastRunAt?: ActionParam.PrimitiveType<'timestamp'> | null;
+    readonly ontologyVerificationState?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly policyId?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly repositoryAnchorId?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly suiteAllPassed?: ActionParam.PrimitiveType<'boolean'> | null;
+
+    readonly suiteCoverageRatio?: ActionParam.PrimitiveType<'double'> | null;
 
     readonly suiteId: ActionParam.PrimitiveType<'string'>;
 
+    readonly suiteLastRunAt: ActionParam.PrimitiveType<'timestamp'>;
+
     readonly suiteName: ActionParam.PrimitiveType<'string'>;
 
-    readonly testCount: ActionParam.PrimitiveType<'integer'>;
+    readonly suiteTestCount: ActionParam.PrimitiveType<'integer'>;
 
     readonly updatedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
 
@@ -109,7 +149,7 @@ export namespace runConformanceSuite {
   // Represents a fqn of the action
   export interface Signatures {
     /**
-     * Executes the kotoba test suite, updating allPassed and lastRunAt based on test results.
+     * Executes all tests in a conformance suite against the current confinement policies and records pass/fail status and coverage.
      */
     applyAction<OP extends ApplyActionOptions>(
       args: runConformanceSuite.Params,
@@ -124,28 +164,33 @@ export namespace runConformanceSuite {
 }
 
 /**
- * Executes the kotoba test suite, updating allPassed and lastRunAt based on test results.
+ * Executes all tests in a conformance suite against the current confinement policies and records pass/fail status and coverage.
  *
  * **Note on null values:** _For optional parameters, explicitly providing a null value instead of undefined
  * can change the behavior of the applied action. If prefills are configured, null prevents them
  * from being applied. If a parameter modifies an object's property, null will clear the data from
  * the object, whereas undefined would not modify that property._
- * @param {ActionParam.PrimitiveType<"boolean">} allPassed
+ * @param {ActionParam.PrimitiveType<"string">} [canonicalTargetId]
  * @param {ActionParam.PrimitiveType<"timestamp">} createdAt
  * @param {ActionParam.PrimitiveType<"boolean">} egressPermitted
  * @param {ActionParam.PrimitiveType<"string">} executionMode
  * @param {ActionParam.PrimitiveType<"string">} governanceStatus
- * @param {ActionParam.PrimitiveType<"timestamp">} [lastRunAt]
+ * @param {ActionParam.PrimitiveType<"string">} [ontologyVerificationState]
+ * @param {ActionParam.PrimitiveType<"string">} [policyId]
+ * @param {ActionParam.PrimitiveType<"string">} [repositoryAnchorId]
+ * @param {ActionParam.PrimitiveType<"boolean">} [suiteAllPassed]
+ * @param {ActionParam.PrimitiveType<"double">} [suiteCoverageRatio]
  * @param {ActionParam.PrimitiveType<"string">} suiteId
+ * @param {ActionParam.PrimitiveType<"timestamp">} suiteLastRunAt
  * @param {ActionParam.PrimitiveType<"string">} suiteName
- * @param {ActionParam.PrimitiveType<"integer">} testCount
+ * @param {ActionParam.PrimitiveType<"integer">} suiteTestCount
  * @param {ActionParam.PrimitiveType<"timestamp">} [updatedAt]
  * @param {ActionParam.PrimitiveType<"string">} validationDigest
  */
 export interface runConformanceSuite extends ActionDefinition<runConformanceSuite.Signatures> {
   __DefinitionMetadata?: {
     apiName: 'runConformanceSuite';
-    description: 'Executes the kotoba test suite, updating allPassed and lastRunAt based on test results.';
+    description: 'Executes all tests in a conformance suite against the current confinement policies and records pass/fail status and coverage.';
     displayName: 'Run Conformance Suite';
     modifiedEntities: {
       ConformanceTestSuite: {

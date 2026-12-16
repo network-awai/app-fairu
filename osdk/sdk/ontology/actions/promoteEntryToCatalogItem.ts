@@ -11,11 +11,53 @@ import { $osdkMetadata } from '../../OntologyMetadata.js';
 export namespace promoteEntryToCatalogItem {
   // Represents the definition of the parameters for the action
   export type ParamsDefinition = {
-    columnWidth: {
-      displayName: 'ColumnWidth';
+    canonicalTargetId: {
+      displayName: 'CanonicalTargetId';
       multiplicity: false;
       nullable: true;
-      type: 'integer';
+      type: 'string';
+    };
+    catalogDisplayName: {
+      displayName: 'CatalogDisplayName';
+      multiplicity: false;
+      nullable: false;
+      type: 'string';
+    };
+    catalogEgressPermitted: {
+      displayName: 'CatalogEgressPermitted';
+      multiplicity: false;
+      nullable: true;
+      type: 'boolean';
+    };
+    catalogExecutionMode: {
+      displayName: 'CatalogExecutionMode';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    catalogItemId: {
+      displayName: 'CatalogItemId';
+      multiplicity: false;
+      nullable: false;
+      type: 'string';
+    };
+    catalogPromotedAt: {
+      displayName: 'CatalogPromotedAt';
+      multiplicity: false;
+      nullable: true;
+      type: 'timestamp';
+    };
+    catalogSortKey: {
+      displayName: 'CatalogSortKey';
+      multiplicity: false;
+      nullable: false;
+      type: 'string';
+    };
+    catalogValidationDigest: {
+      displayName: 'CatalogValidationDigest';
+      multiplicity: false;
+      nullable: false;
+      type: 'string';
     };
     createdAt: {
       displayName: 'CreatedAt';
@@ -23,23 +65,11 @@ export namespace promoteEntryToCatalogItem {
       nullable: false;
       type: 'timestamp';
     };
-    displayLabel: {
-      displayName: 'DisplayLabel';
-      multiplicity: false;
-      nullable: false;
-      type: 'string';
-    };
     egressPermitted: {
       displayName: 'EgressPermitted';
       multiplicity: false;
       nullable: false;
       type: 'boolean';
-    };
-    entryId: {
-      displayName: 'EntryId';
-      multiplicity: false;
-      nullable: true;
-      type: 'string';
     };
     executionMode: {
       displayName: 'ExecutionMode';
@@ -53,22 +83,16 @@ export namespace promoteEntryToCatalogItem {
       nullable: false;
       type: 'string';
     };
-    isSelected: {
-      displayName: 'IsSelected';
+    ontologyVerificationState: {
+      displayName: 'OntologyVerificationState';
       multiplicity: false;
-      nullable: false;
-      type: 'boolean';
-    };
-    itemId: {
-      displayName: 'ItemId';
-      multiplicity: false;
-      nullable: false;
+      nullable: true;
       type: 'string';
     };
-    sortKey: {
-      displayName: 'SortKey';
+    repositoryAnchorId: {
+      displayName: 'RepositoryAnchorId';
       multiplicity: false;
-      nullable: false;
+      nullable: true;
       type: 'string';
     };
     updatedAt: {
@@ -86,28 +110,36 @@ export namespace promoteEntryToCatalogItem {
   };
 
   /**
-   * Transforms a BrowseEntry into a CatalogItem by computing sort keys, display labels, and column widths per the app-files.model pipeline.
+   * Promotes a browse entry into a governed catalog item, computing the validation digest and assigning an execution mode.
    */
   export interface Params {
-    readonly columnWidth?: ActionParam.PrimitiveType<'integer'> | null;
+    readonly canonicalTargetId?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly catalogDisplayName: ActionParam.PrimitiveType<'string'>;
+
+    readonly catalogEgressPermitted?: ActionParam.PrimitiveType<'boolean'> | null;
+
+    readonly catalogExecutionMode?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly catalogItemId: ActionParam.PrimitiveType<'string'>;
+
+    readonly catalogPromotedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
+
+    readonly catalogSortKey: ActionParam.PrimitiveType<'string'>;
+
+    readonly catalogValidationDigest: ActionParam.PrimitiveType<'string'>;
 
     readonly createdAt: ActionParam.PrimitiveType<'timestamp'>;
 
-    readonly displayLabel: ActionParam.PrimitiveType<'string'>;
-
     readonly egressPermitted: ActionParam.PrimitiveType<'boolean'>;
-
-    readonly entryId?: ActionParam.PrimitiveType<'string'> | null;
 
     readonly executionMode: ActionParam.PrimitiveType<'string'>;
 
     readonly governanceStatus: ActionParam.PrimitiveType<'string'>;
 
-    readonly isSelected: ActionParam.PrimitiveType<'boolean'>;
+    readonly ontologyVerificationState?: ActionParam.PrimitiveType<'string'> | null;
 
-    readonly itemId: ActionParam.PrimitiveType<'string'>;
-
-    readonly sortKey: ActionParam.PrimitiveType<'string'>;
+    readonly repositoryAnchorId?: ActionParam.PrimitiveType<'string'> | null;
 
     readonly updatedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
 
@@ -117,7 +149,7 @@ export namespace promoteEntryToCatalogItem {
   // Represents a fqn of the action
   export interface Signatures {
     /**
-     * Transforms a BrowseEntry into a CatalogItem by computing sort keys, display labels, and column widths per the app-files.model pipeline.
+     * Promotes a browse entry into a governed catalog item, computing the validation digest and assigning an execution mode.
      */
     applyAction<OP extends ApplyActionOptions>(
       args: promoteEntryToCatalogItem.Params,
@@ -132,29 +164,33 @@ export namespace promoteEntryToCatalogItem {
 }
 
 /**
- * Transforms a BrowseEntry into a CatalogItem by computing sort keys, display labels, and column widths per the app-files.model pipeline.
+ * Promotes a browse entry into a governed catalog item, computing the validation digest and assigning an execution mode.
  *
  * **Note on null values:** _For optional parameters, explicitly providing a null value instead of undefined
  * can change the behavior of the applied action. If prefills are configured, null prevents them
  * from being applied. If a parameter modifies an object's property, null will clear the data from
  * the object, whereas undefined would not modify that property._
- * @param {ActionParam.PrimitiveType<"integer">} [columnWidth]
+ * @param {ActionParam.PrimitiveType<"string">} [canonicalTargetId]
+ * @param {ActionParam.PrimitiveType<"string">} catalogDisplayName
+ * @param {ActionParam.PrimitiveType<"boolean">} [catalogEgressPermitted]
+ * @param {ActionParam.PrimitiveType<"string">} [catalogExecutionMode]
+ * @param {ActionParam.PrimitiveType<"string">} catalogItemId
+ * @param {ActionParam.PrimitiveType<"timestamp">} [catalogPromotedAt]
+ * @param {ActionParam.PrimitiveType<"string">} catalogSortKey
+ * @param {ActionParam.PrimitiveType<"string">} catalogValidationDigest
  * @param {ActionParam.PrimitiveType<"timestamp">} createdAt
- * @param {ActionParam.PrimitiveType<"string">} displayLabel
  * @param {ActionParam.PrimitiveType<"boolean">} egressPermitted
- * @param {ActionParam.PrimitiveType<"string">} [entryId]
  * @param {ActionParam.PrimitiveType<"string">} executionMode
  * @param {ActionParam.PrimitiveType<"string">} governanceStatus
- * @param {ActionParam.PrimitiveType<"boolean">} isSelected
- * @param {ActionParam.PrimitiveType<"string">} itemId
- * @param {ActionParam.PrimitiveType<"string">} sortKey
+ * @param {ActionParam.PrimitiveType<"string">} [ontologyVerificationState]
+ * @param {ActionParam.PrimitiveType<"string">} [repositoryAnchorId]
  * @param {ActionParam.PrimitiveType<"timestamp">} [updatedAt]
  * @param {ActionParam.PrimitiveType<"string">} validationDigest
  */
 export interface promoteEntryToCatalogItem extends ActionDefinition<promoteEntryToCatalogItem.Signatures> {
   __DefinitionMetadata?: {
     apiName: 'promoteEntryToCatalogItem';
-    description: 'Transforms a BrowseEntry into a CatalogItem by computing sort keys, display labels, and column widths per the app-files.model pipeline.';
+    description: 'Promotes a browse entry into a governed catalog item, computing the validation digest and assigning an execution mode.';
     displayName: 'Promote Entry to Catalog Item';
     modifiedEntities: {
       CatalogItem: {

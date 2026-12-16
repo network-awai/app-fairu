@@ -1,9 +1,12 @@
 import {
+  type InterfaceType,
+  type ObjectType,
+  OntologyEntityTypeEnum,
   defineCreateObjectAction,
-  defineInterface,
   defineLink,
   defineObject,
-  defineSharedPropertyType,
+  importOntologyEntity,
+  importSharedPropertyType,
 } from "@osdk/maker";
 
 const str = () => ({ type: "string" as const });
@@ -31,51 +34,92 @@ const reqChoice = (values: readonly string[]) => ({
   allowedValues: oneOf(values),
 });
 
-export const sptValidationDigest = defineSharedPropertyType({
+// Canonical SharedPropertyTypes imported from com-junkawasaki/west-manifest governance-core (zero local duplication)
+export const sptValidationDigest = importSharedPropertyType({
   apiName: "validationDigest",
-  displayName: "Validation Digest",
-  type: "string",
-  description: "SHA-256 digest binding VALIDATE_ONLY admission to VALIDATE_AND_EXECUTE.",
+  packageName: "gov",
+  typeHint: "string",
 });
-export const sptExecutionMode = defineSharedPropertyType({
+export const sptExecutionMode = importSharedPropertyType({
   apiName: "executionMode",
-  displayName: "Execution Mode",
-  type: "string",
-  description: "Palantir OSDK governed execution mode.",
+  packageName: "gov",
+  typeHint: "string",
 });
-export const sptEgressPermitted = defineSharedPropertyType({
+export const sptEgressPermitted = importSharedPropertyType({
   apiName: "egressPermitted",
-  displayName: "Egress Permitted",
-  type: "boolean",
-  description: "Green-Cross ADR-2608130100 egress posture (false by default).",
+  packageName: "gov",
+  typeHint: "boolean",
 });
-export const sptGovernanceStatus = defineSharedPropertyType({
+export const sptGovernanceStatus = importSharedPropertyType({
   apiName: "governanceStatus",
-  displayName: "Governance Status",
-  type: "string",
-  description: "Fail-closed OSDK governance state.",
+  packageName: "gov",
+  typeHint: "string",
 });
 
-export const domainGovernedArtifact = defineInterface({
-  apiName: "DomainGovernedArtifact",
-  displayName: "DomainGovernedArtifact",
-  description: "Common governed interface for network-awai/app-files under ADR-2608130100 and ADR-0093.",
-  properties: {
-    validationDigest: sptValidationDigest,
-    executionMode: sptExecutionMode,
-    egressPermitted: sptEgressPermitted,
-    governanceStatus: sptGovernanceStatus,
+// Canonical InterfaceType imported from west-manifest.governance-core
+export const extDomainGovernedArtifact = {
+  __type: OntologyEntityTypeEnum.INTERFACE_TYPE,
+  apiName: "gov.DomainGovernedArtifact",
+  displayMetadata: {
+    displayName: "DomainGovernedArtifact",
+    description: "Canonical governed artifact interface imported from west-manifest governance-core.",
   },
-});
+  status: { type: "active" as const },
+  extendsInterfaces: [],
+  links: [],
+  propertiesV2: {
+    "gov.validationDigest": { required: true, sharedPropertyType: sptValidationDigest },
+    "gov.executionMode": { required: true, sharedPropertyType: sptExecutionMode },
+    "gov.egressPermitted": { required: true, sharedPropertyType: sptEgressPermitted },
+    "gov.governanceStatus": { required: true, sharedPropertyType: sptGovernanceStatus },
+  },
+  propertiesV3: {
+    "gov.validationDigest": { required: true, sharedPropertyType: sptValidationDigest },
+    "gov.executionMode": { required: true, sharedPropertyType: sptExecutionMode },
+    "gov.egressPermitted": { required: true, sharedPropertyType: sptEgressPermitted },
+    "gov.governanceStatus": { required: true, sharedPropertyType: sptGovernanceStatus },
+  },
+} as const;
+importOntologyEntity(extDomainGovernedArtifact as unknown as Parameters<typeof importOntologyEntity>[0]);
+
+// Canonical parent ObjectTypes imported for cross-ontology defineLink
+export const extRepositoryAnchor = {
+  __type: OntologyEntityTypeEnum.OBJECT_TYPE,
+  apiName: "gov.RepositoryAnchor",
+  displayName: "Repository Anchor",
+  pluralDisplayName: "Repository Anchors",
+  primaryKeyPropertyApiName: "repoId",
+  titlePropertyApiName: "repoId",
+  properties: [
+    { apiName: "repoId", type: "string", displayName: "Repository ID" },
+    { apiName: "org", type: "string", displayName: "Owned Organization" },
+    { apiName: "verificationState", type: "string", displayName: "Verification State" },
+  ],
+} as const;
+importOntologyEntity(extRepositoryAnchor as unknown as Parameters<typeof importOntologyEntity>[0]);
+
+export const extCanonicalParent = {
+  __type: OntologyEntityTypeEnum.OBJECT_TYPE,
+  apiName: "oac.SekaiShushuDomain",
+  displayName: "Sekai Shushu Domain",
+  pluralDisplayName: "Sekai Shushu Domains",
+  primaryKeyPropertyApiName: "domainId",
+  titlePropertyApiName: "domainId",
+  properties: [
+    { apiName: "domainId", type: "string", displayName: "Canonical Parent ID" },
+    { apiName: "canonicalCode", type: "string", displayName: "Canonical Code" },
+  ],
+} as const;
+importOntologyEntity(extCanonicalParent as unknown as Parameters<typeof importOntologyEntity>[0]);
 
 const interfaceMapping = [
   {
-    implements: domainGovernedArtifact,
+    implements: extDomainGovernedArtifact as unknown as InterfaceType,
     propertyMapping: [
-      { interfaceProperty: "validationDigest", mapsTo: "validationDigest" },
-      { interfaceProperty: "executionMode", mapsTo: "executionMode" },
-      { interfaceProperty: "egressPermitted", mapsTo: "egressPermitted" },
-      { interfaceProperty: "governanceStatus", mapsTo: "governanceStatus" },
+      { interfaceProperty: "gov.validationDigest", mapsTo: "validationDigest" },
+      { interfaceProperty: "gov.executionMode", mapsTo: "executionMode" },
+      { interfaceProperty: "gov.egressPermitted", mapsTo: "egressPermitted" },
+      { interfaceProperty: "gov.governanceStatus", mapsTo: "governanceStatus" },
     ],
   },
 ];
@@ -84,22 +128,25 @@ export const objBrowseEntry = defineObject({
   apiName: "BrowseEntry",
   displayName: "Browse Entry",
   pluralDisplayName: "Browse Entrys",
-  description: "A single file or directory entry produced by a browse-fn provider, representing one row in a directory listing before catalog transformation.",
+  description: "A single row produced by an fs/browse provider, representing a file or directory visible to the browsing session before promotion to a catalog item.",
   primaryKeyPropertyApiName: "entryId",
   titlePropertyApiName: "entryId",
   implementsInterfaces: interfaceMapping,
   properties: {
     entryId: str(),
-    entryName: str(),
     entryPath: str(),
     entryKind: str(),
     entrySizeBytes: int(),
     entryModifiedAt: ts(),
-    providerId: str(),
-    validationDigest: str(),
-    executionMode: str(),
-    egressPermitted: bool(),
-    governanceStatus: str(),
+    entryIsHidden: bool(),
+    catalogItemId: str(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
     createdAt: ts(),
     updatedAt: ts(),
   },
@@ -109,21 +156,25 @@ export const objCatalogItem = defineObject({
   apiName: "CatalogItem",
   displayName: "Catalog Item",
   pluralDisplayName: "Catalog Items",
-  description: "A mokuroku catalog item derived from a BrowseEntry, carrying sort keys, display metadata, and selection state for the mokuroku-ui window.",
-  primaryKeyPropertyApiName: "itemId",
-  titlePropertyApiName: "itemId",
+  description: "A promoted, governed catalog entry that mokuroku can sort, filter, and select. Catalog items carry a validation digest binding them to a specific confinement policy.",
+  primaryKeyPropertyApiName: "catalogItemId",
+  titlePropertyApiName: "catalogItemId",
   implementsInterfaces: interfaceMapping,
   properties: {
-    itemId: str(),
-    sortKey: str(),
-    displayLabel: str(),
-    isSelected: bool(),
-    columnWidth: int(),
-    entryId: str(),
-    validationDigest: str(),
-    executionMode: str(),
-    egressPermitted: bool(),
-    governanceStatus: str(),
+    catalogItemId: str(),
+    catalogDisplayName: str(),
+    catalogSortKey: str(),
+    catalogValidationDigest: str(),
+    catalogExecutionMode: str(),
+    catalogEgressPermitted: bool(),
+    catalogPromotedAt: ts(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
     createdAt: ts(),
     updatedAt: ts(),
   },
@@ -133,44 +184,25 @@ export const objConfinementPolicy = defineObject({
   apiName: "ConfinementPolicy",
   displayName: "Confinement Policy",
   pluralDisplayName: "Confinement Policys",
-  description: "A confinement rule governing which paths a browse-fn may access, enforced by the aiueos/files-confinement WASM module.",
+  description: "A policy document (backed by files-confinement.edn) that constrains what a browse session may read, write, or execute within the app-files domain.",
   primaryKeyPropertyApiName: "policyId",
   titlePropertyApiName: "policyId",
   implementsInterfaces: interfaceMapping,
   properties: {
     policyId: str(),
-    allowedRoot: str(),
-    denyPatterns: str(),
-    enforcementEnabled: bool(),
-    policyVersion: str(),
-    suiteId: str(),
-    validationDigest: str(),
-    executionMode: str(),
-    egressPermitted: bool(),
-    governanceStatus: str(),
-    createdAt: ts(),
-    updatedAt: ts(),
-  },
-});
-
-export const objBrowseCapabilityGrant = defineObject({
-  apiName: "BrowseCapabilityGrant",
-  displayName: "Browse Capability Grant",
-  pluralDisplayName: "Browse Capability Grants",
-  description: "A host-supplied fs/browse capability grant that authorizes a browse-fn to access a directory tree.",
-  primaryKeyPropertyApiName: "grantId",
-  titlePropertyApiName: "grantId",
-  implementsInterfaces: interfaceMapping,
-  properties: {
-    grantId: str(),
-    capabilityName: str(),
-    grantedScope: str(),
-    grantStatus: str(),
-    issuedAt: ts(),
-    validationDigest: str(),
-    executionMode: str(),
-    egressPermitted: bool(),
-    governanceStatus: str(),
+    policyName: str(),
+    policyAllowedRoots: str(),
+    policyMaxDepth: int(),
+    policyReadOnly: bool(),
+    policyCreatedAt: ts(),
+    catalogItemId: str(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
     createdAt: ts(),
     updatedAt: ts(),
   },
@@ -180,22 +212,53 @@ export const objSourceProvider = defineObject({
   apiName: "SourceProvider",
   displayName: "Source Provider",
   pluralDisplayName: "Source Providers",
-  description: "A browse-fn provider that app-files.source wraps, producing entries from a host capability without any fallback filesystem read.",
+  description: "A registered fs/browse provider that supplies rows to app-files.model. Providers are capability-scoped and carry no fallback filesystem access.",
   primaryKeyPropertyApiName: "providerId",
   titlePropertyApiName: "providerId",
   implementsInterfaces: interfaceMapping,
   properties: {
     providerId: str(),
     providerName: str(),
-    browseFnRef: str(),
-    deniedOnMissingGrant: bool(),
-    lastInvokedAt: ts(),
+    providerEndpoint: str(),
+    providerActive: bool(),
+    providerRegisteredAt: ts(),
+    providerLastHeartbeat: ts(),
+    entryId: str(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
+    createdAt: ts(),
+    updatedAt: ts(),
+  },
+});
+
+export const objBrowseCapabilityGrant = defineObject({
+  apiName: "BrowseCapabilityGrant",
+  displayName: "Browse Capability Grant",
+  pluralDisplayName: "Browse Capability Grants",
+  description: "A grant that authorizes a specific browse session to spend an fs/browse capability against a source provider under a confinement policy.",
+  primaryKeyPropertyApiName: "grantId",
+  titlePropertyApiName: "grantId",
+  implementsInterfaces: interfaceMapping,
+  properties: {
     grantId: str(),
-    policyId: str(),
-    validationDigest: str(),
-    executionMode: str(),
-    egressPermitted: bool(),
-    governanceStatus: str(),
+    grantSessionToken: str(),
+    grantScopePath: str(),
+    grantRevoked: bool(),
+    grantIssuedAt: ts(),
+    grantExpiresAt: ts(),
+    entryId: str(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
     createdAt: ts(),
     updatedAt: ts(),
   },
@@ -205,84 +268,66 @@ export const objConformanceTestSuite = defineObject({
   apiName: "ConformanceTestSuite",
   displayName: "Conformance Test Suite",
   pluralDisplayName: "Conformance Test Suites",
-  description: "A kotoba test suite that validates bounded model behavior, confinement parity, and design quality gates.",
+  description: "A versioned suite of conformance tests (e.g., bounded_conformance.kotoba, confinement_parity_test.cljk) that validates policy enforcement and confinement parity.",
   primaryKeyPropertyApiName: "suiteId",
   titlePropertyApiName: "suiteId",
   implementsInterfaces: interfaceMapping,
   properties: {
     suiteId: str(),
     suiteName: str(),
-    testCount: int(),
-    allPassed: bool(),
-    lastRunAt: ts(),
-    validationDigest: str(),
-    executionMode: str(),
-    egressPermitted: bool(),
-    governanceStatus: str(),
+    suiteTestCount: int(),
+    suiteLastRunAt: ts(),
+    suiteAllPassed: bool(),
+    suiteCoverageRatio: dbl(),
+    policyId: str(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
     createdAt: ts(),
     updatedAt: ts(),
   },
 });
 
-export const linkEntryBecomesCatalogItem = defineLink({
-  apiName: "entryBecomesCatalogItem",
+export const linkPromotedFromEntry = defineLink({
+  apiName: "promotedFromEntry",
   one: {
-    object: objBrowseEntry,
-    metadata: {
-      apiName: "catalogItems",
-      displayName: "catalogItems",
-      pluralDisplayName: "catalogItems",
-      visibility: "NORMAL",
-    },
-  },
-  toMany: {
     object: objCatalogItem,
     metadata: {
-      apiName: "sourceEntry",
-      displayName: "sourceEntry",
-      pluralDisplayName: "sourceEntry",
-      visibility: "NORMAL",
-    },
-  },
-  manyForeignKeyProperty: "entryId",
-});
-
-export const linkGrantAuthorizesProvider = defineLink({
-  apiName: "grantAuthorizesProvider",
-  one: {
-    object: objBrowseCapabilityGrant,
-    metadata: {
-      apiName: "authorizedProviders",
-      displayName: "authorizedProviders",
-      pluralDisplayName: "authorizedProviders",
+      apiName: "sourceEntries",
+      displayName: "sourceEntries",
+      pluralDisplayName: "sourceEntries",
       visibility: "NORMAL",
     },
   },
   toMany: {
-    object: objSourceProvider,
+    object: objBrowseEntry,
     metadata: {
-      apiName: "authorizingGrant",
-      displayName: "authorizingGrant",
-      pluralDisplayName: "authorizingGrant",
+      apiName: "promotedCatalogItems",
+      displayName: "promotedCatalogItems",
+      pluralDisplayName: "promotedCatalogItems",
       visibility: "NORMAL",
     },
   },
-  manyForeignKeyProperty: "grantId",
+  manyForeignKeyProperty: "catalogItemId",
 });
 
-export const linkPolicyConstrainsProvider = defineLink({
-  apiName: "policyConstrainsProvider",
+export const linkGovernedByPolicy = defineLink({
+  apiName: "governedByPolicy",
   one: {
+    object: objCatalogItem,
+    metadata: {
+      apiName: "governedCatalogItems",
+      displayName: "governedCatalogItems",
+      pluralDisplayName: "governedCatalogItems",
+      visibility: "NORMAL",
+    },
+  },
+  toMany: {
     object: objConfinementPolicy,
-    metadata: {
-      apiName: "constrainedProviders",
-      displayName: "constrainedProviders",
-      pluralDisplayName: "constrainedProviders",
-      visibility: "NORMAL",
-    },
-  },
-  toMany: {
-    object: objSourceProvider,
     metadata: {
       apiName: "governingPolicy",
       displayName: "governingPolicy",
@@ -290,104 +335,154 @@ export const linkPolicyConstrainsProvider = defineLink({
       visibility: "NORMAL",
     },
   },
+  manyForeignKeyProperty: "catalogItemId",
+});
+
+export const linkSourcedFromProvider = defineLink({
+  apiName: "sourcedFromProvider",
+  one: {
+    object: objBrowseEntry,
+    metadata: {
+      apiName: "providedEntries",
+      displayName: "providedEntries",
+      pluralDisplayName: "providedEntries",
+      visibility: "NORMAL",
+    },
+  },
+  toMany: {
+    object: objSourceProvider,
+    metadata: {
+      apiName: "sourceProvider",
+      displayName: "sourceProvider",
+      pluralDisplayName: "sourceProvider",
+      visibility: "NORMAL",
+    },
+  },
+  manyForeignKeyProperty: "entryId",
+});
+
+export const linkAuthorizedByGrant = defineLink({
+  apiName: "authorizedByGrant",
+  one: {
+    object: objBrowseEntry,
+    metadata: {
+      apiName: "authorizedEntries",
+      displayName: "authorizedEntries",
+      pluralDisplayName: "authorizedEntries",
+      visibility: "NORMAL",
+    },
+  },
+  toMany: {
+    object: objBrowseCapabilityGrant,
+    metadata: {
+      apiName: "authorizingGrant",
+      displayName: "authorizingGrant",
+      pluralDisplayName: "authorizingGrant",
+      visibility: "NORMAL",
+    },
+  },
+  manyForeignKeyProperty: "entryId",
+});
+
+export const linkValidatedBySuite = defineLink({
+  apiName: "validatedBySuite",
+  one: {
+    object: objConfinementPolicy,
+    metadata: {
+      apiName: "validationSuites",
+      displayName: "validationSuites",
+      pluralDisplayName: "validationSuites",
+      visibility: "NORMAL",
+    },
+  },
+  toMany: {
+    object: objConformanceTestSuite,
+    metadata: {
+      apiName: "validatedPolicy",
+      displayName: "validatedPolicy",
+      pluralDisplayName: "validatedPolicy",
+      visibility: "NORMAL",
+    },
+  },
   manyForeignKeyProperty: "policyId",
 });
 
-export const linkProviderProducesEntries = defineLink({
-  apiName: "providerProducesEntries",
+export const linkToRepositoryAnchor = defineLink({
+  apiName: "appFilesConfinementToRepositoryAnchor",
   one: {
-    object: objSourceProvider,
+    object: extRepositoryAnchor as unknown as ObjectType,
     metadata: {
-      apiName: "producedEntries",
-      displayName: "producedEntries",
-      pluralDisplayName: "producedEntries",
+      apiName: "appFilesConfinementGovernedRecords",
+      displayName: "appFilesConfinementGovernedRecords",
+      pluralDisplayName: "appFilesConfinementGovernedRecords",
       visibility: "NORMAL",
     },
   },
   toMany: {
     object: objBrowseEntry,
     metadata: {
-      apiName: "producingProvider",
-      displayName: "producingProvider",
-      pluralDisplayName: "producingProvider",
+      apiName: "repositoryAnchor",
+      displayName: "repositoryAnchor",
+      pluralDisplayName: "repositoryAnchor",
       visibility: "NORMAL",
     },
   },
-  manyForeignKeyProperty: "providerId",
+  manyForeignKeyProperty: "repositoryAnchorId",
 });
 
-export const linkSuiteValidatesPolicy = defineLink({
-  apiName: "suiteValidatesPolicy",
+export const linkToCanonicalParent = defineLink({
+  apiName: "appFilesConfinementToCanonicalParent",
   one: {
-    object: objConformanceTestSuite,
+    object: extCanonicalParent as unknown as ObjectType,
     metadata: {
-      apiName: "validatedPolicies",
-      displayName: "validatedPolicies",
-      pluralDisplayName: "validatedPolicies",
+      apiName: "appFilesConfinementDomainItems",
+      displayName: "appFilesConfinementDomainItems",
+      pluralDisplayName: "appFilesConfinementDomainItems",
       visibility: "NORMAL",
     },
   },
   toMany: {
-    object: objConfinementPolicy,
+    object: objBrowseEntry,
     metadata: {
-      apiName: "validatingSuite",
-      displayName: "validatingSuite",
-      pluralDisplayName: "validatingSuite",
+      apiName: "canonicalDomain",
+      displayName: "canonicalDomain",
+      pluralDisplayName: "canonicalDomain",
       visibility: "NORMAL",
     },
   },
-  manyForeignKeyProperty: "suiteId",
-});
-
-export const actionPromoteEntryToCatalogItem = defineCreateObjectAction({
-  objectType: objCatalogItem,
-  apiName: "promote-entry-to-catalog-item",
-  displayName: "Promote Entry to Catalog Item",
-  description: "Transforms a BrowseEntry into a CatalogItem by computing sort keys, display labels, and column widths per the app-files.model pipeline.",
-  status: "active",
-  parameterConfiguration: {
-    itemId: reqStr(),
-    sortKey: reqStr(),
-    displayLabel: reqStr(),
-    isSelected: reqBool(),
-    egressPermitted: reqBool(),
-    executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
-    validationDigest: reqStr(),
-    governanceStatus: reqChoice(["admitted", "passed", "recorded", "blocked"]),
-    createdAt: reqTs(),
-  },
-});
-
-export const actionRevokeBrowseGrant = defineCreateObjectAction({
-  objectType: objBrowseCapabilityGrant,
-  apiName: "revoke-browse-grant",
-  displayName: "Revoke Browse Grant",
-  description: "Sets the grantStatus to 'revoked' and records the revocation timestamp, ensuring no browse-fn can use this capability.",
-  status: "active",
-  parameterConfiguration: {
-    grantId: reqStr(),
-    capabilityName: reqStr(),
-    grantedScope: reqStr(),
-    grantStatus: reqStr(),
-    egressPermitted: reqBool(),
-    executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
-    validationDigest: reqStr(),
-    governanceStatus: reqChoice(["admitted", "passed", "recorded", "blocked"]),
-    createdAt: reqTs(),
-  },
+  manyForeignKeyProperty: "canonicalTargetId",
 });
 
 export const actionEnforceConfinementPolicy = defineCreateObjectAction({
   objectType: objConfinementPolicy,
   apiName: "enforce-confinement-policy",
   displayName: "Enforce Confinement Policy",
-  description: "Toggles enforcementEnabled and validates that denyPatterns are well-formed glob expressions before activation.",
+  description: "Applies a confinement policy to all catalog items governed by it, validating that no entry exceeds allowed roots or depth limits.",
   status: "active",
   parameterConfiguration: {
     policyId: reqStr(),
-    allowedRoot: reqStr(),
-    denyPatterns: reqStr(),
-    enforcementEnabled: reqBool(),
+    policyName: reqStr(),
+    policyAllowedRoots: reqStr(),
+    policyMaxDepth: reqInt(),
+    egressPermitted: reqBool(),
+    executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
+    validationDigest: reqStr(),
+    governanceStatus: reqChoice(["admitted", "passed", "recorded", "blocked"]),
+    createdAt: reqTs(),
+  },
+});
+
+export const actionPromoteEntryToCatalogItem = defineCreateObjectAction({
+  objectType: objCatalogItem,
+  apiName: "promote-entry-to-catalog-item",
+  displayName: "Promote Entry to Catalog Item",
+  description: "Promotes a browse entry into a governed catalog item, computing the validation digest and assigning an execution mode.",
+  status: "active",
+  parameterConfiguration: {
+    catalogItemId: reqStr(),
+    catalogDisplayName: reqStr(),
+    catalogSortKey: reqStr(),
+    catalogValidationDigest: reqStr(),
     egressPermitted: reqBool(),
     executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
     validationDigest: reqStr(),
@@ -400,13 +495,32 @@ export const actionRegisterSourceProvider = defineCreateObjectAction({
   objectType: objSourceProvider,
   apiName: "register-source-provider",
   displayName: "Register Source Provider",
-  description: "Registers a new browse-fn provider with its browseFnRef, setting deniedOnMissingGrant to true by default.",
+  description: "Registers a new fs/browse provider with its endpoint and capability metadata, marking it active for browse sessions.",
   status: "active",
   parameterConfiguration: {
     providerId: reqStr(),
     providerName: reqStr(),
-    browseFnRef: reqStr(),
-    deniedOnMissingGrant: reqBool(),
+    providerEndpoint: reqStr(),
+    providerActive: reqBool(),
+    egressPermitted: reqBool(),
+    executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
+    validationDigest: reqStr(),
+    governanceStatus: reqChoice(["admitted", "passed", "recorded", "blocked"]),
+    createdAt: reqTs(),
+  },
+});
+
+export const actionRevokeBrowseGrant = defineCreateObjectAction({
+  objectType: objBrowseCapabilityGrant,
+  apiName: "revoke-browse-grant",
+  displayName: "Revoke Browse Grant",
+  description: "Revokes an active browse capability grant, immediately invalidating the session token and blocking further provider access.",
+  status: "active",
+  parameterConfiguration: {
+    grantId: reqStr(),
+    grantSessionToken: reqStr(),
+    grantScopePath: reqStr(),
+    grantRevoked: reqBool(),
     egressPermitted: reqBool(),
     executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
     validationDigest: reqStr(),
@@ -419,13 +533,13 @@ export const actionRunConformanceSuite = defineCreateObjectAction({
   objectType: objConformanceTestSuite,
   apiName: "run-conformance-suite",
   displayName: "Run Conformance Suite",
-  description: "Executes the kotoba test suite, updating allPassed and lastRunAt based on test results.",
+  description: "Executes all tests in a conformance suite against the current confinement policies and records pass/fail status and coverage.",
   status: "active",
   parameterConfiguration: {
     suiteId: reqStr(),
     suiteName: reqStr(),
-    testCount: reqInt(),
-    allPassed: reqBool(),
+    suiteTestCount: reqInt(),
+    suiteLastRunAt: reqTs(),
     egressPermitted: reqBool(),
     executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
     validationDigest: reqStr(),

@@ -1,7 +1,7 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
-import type { SourceProvider } from './SourceProvider.js';
+import type { CatalogItem } from './CatalogItem.js';
 import type { ConformanceTestSuite } from './ConformanceTestSuite.js';
 import type {
   PropertyKeys as $PropertyKeys,
@@ -18,31 +18,41 @@ import type {
 
 export namespace ConfinementPolicy {
   export type PropertyKeys =
-    | 'allowedRoot'
+    | 'canonicalTargetId'
+    | 'catalogItemId'
     | 'createdAt'
-    | 'denyPatterns'
     | 'egressPermitted'
-    | 'enforcementEnabled'
     | 'executionMode'
     | 'governanceStatus'
+    | 'ontologyVerificationState'
+    | 'policyAllowedRoots'
+    | 'policyCreatedAt'
     | 'policyId'
-    | 'policyVersion'
-    | 'suiteId'
+    | 'policyMaxDepth'
+    | 'policyName'
+    | 'policyReadOnly'
+    | 'repositoryAnchorId'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly constrainedProviders: SourceProvider.ObjectSet;
-    readonly validatingSuite: $SingleLinkAccessor<ConformanceTestSuite>;
+    readonly governingPolicy: $SingleLinkAccessor<CatalogItem>;
+    readonly validationSuites: ConformanceTestSuite.ObjectSet;
   }
 
   export interface Props {
     /**
      *   property status: active
      *
-     *   display name: 'AllowedRoot'
+     *   display name: 'CanonicalTargetId'
      */
-    readonly allowedRoot: $PropType['string'] | undefined;
+    readonly canonicalTargetId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'CatalogItemId'
+     */
+    readonly catalogItemId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -52,21 +62,9 @@ export namespace ConfinementPolicy {
     /**
      *   property status: active
      *
-     *   display name: 'DenyPatterns'
-     */
-    readonly denyPatterns: $PropType['string'] | undefined;
-    /**
-     *   property status: active
-     *
      *   display name: 'EgressPermitted'
      */
     readonly egressPermitted: $PropType['boolean'] | undefined;
-    /**
-     *   property status: active
-     *
-     *   display name: 'EnforcementEnabled'
-     */
-    readonly enforcementEnabled: $PropType['boolean'] | undefined;
     /**
      *   property status: active
      *
@@ -82,21 +80,51 @@ export namespace ConfinementPolicy {
     /**
      *   property status: active
      *
+     *   display name: 'OntologyVerificationState'
+     */
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'PolicyAllowedRoots'
+     */
+    readonly policyAllowedRoots: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'PolicyCreatedAt'
+     */
+    readonly policyCreatedAt: $PropType['timestamp'] | undefined;
+    /**
+     *   property status: active
+     *
      *   display name: 'PolicyId'
      */
     readonly policyId: $PropType['string'];
     /**
      *   property status: active
      *
-     *   display name: 'PolicyVersion'
+     *   display name: 'PolicyMaxDepth'
      */
-    readonly policyVersion: $PropType['string'] | undefined;
+    readonly policyMaxDepth: $PropType['integer'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'SuiteId'
+     *   display name: 'PolicyName'
      */
-    readonly suiteId: $PropType['string'] | undefined;
+    readonly policyName: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'PolicyReadOnly'
+     */
+    readonly policyReadOnly: $PropType['boolean'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RepositoryAnchorId'
+     */
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -139,7 +167,7 @@ export interface ConfinementPolicy extends $ObjectTypeDefinition {
     strictProps: ConfinementPolicy.StrictProps;
     requiredProps: 'policyId';
     apiName: 'ConfinementPolicy';
-    description: 'A confinement rule governing which paths a browse-fn may access, enforced by the aiueos/files-confinement WASM module.';
+    description: 'A policy document (backed by files-confinement.edn) that constrains what a browse session may read, write, or execute within the app-files domain.';
     displayName: 'Confinement Policy';
     icon: {
       type: 'blueprint';
@@ -148,14 +176,14 @@ export interface ConfinementPolicy extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      constrainedProviders: $ObjectMetadata.Link<SourceProvider, true>;
-      validatingSuite: $ObjectMetadata.Link<ConformanceTestSuite, false>;
+      governingPolicy: $ObjectMetadata.Link<CatalogItem, false>;
+      validationSuites: $ObjectMetadata.Link<ConformanceTestSuite, true>;
     };
     pluralDisplayName: '';
     primaryKeyApiName: 'policyId';
@@ -164,9 +192,15 @@ export interface ConfinementPolicy extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'AllowedRoot'
+       *   display name: 'CanonicalTargetId'
        */
-      allowedRoot: $PropertyDef<'string', 'nullable', 'single'>;
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'CatalogItemId'
+       */
+      catalogItemId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -176,21 +210,9 @@ export interface ConfinementPolicy extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'DenyPatterns'
-       */
-      denyPatterns: $PropertyDef<'string', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
        *   display name: 'EgressPermitted'
        */
       egressPermitted: $PropertyDef<'boolean', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
-       *   display name: 'EnforcementEnabled'
-       */
-      enforcementEnabled: $PropertyDef<'boolean', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -206,21 +228,51 @@ export interface ConfinementPolicy extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
+       *   display name: 'OntologyVerificationState'
+       */
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'PolicyAllowedRoots'
+       */
+      policyAllowedRoots: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'PolicyCreatedAt'
+       */
+      policyCreatedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
        *   display name: 'PolicyId'
        */
       policyId: $PropertyDef<'string', 'non-nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'PolicyVersion'
+       *   display name: 'PolicyMaxDepth'
        */
-      policyVersion: $PropertyDef<'string', 'nullable', 'single'>;
+      policyMaxDepth: $PropertyDef<'integer', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'SuiteId'
+       *   display name: 'PolicyName'
        */
-      suiteId: $PropertyDef<'string', 'nullable', 'single'>;
+      policyName: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'PolicyReadOnly'
+       */
+      policyReadOnly: $PropertyDef<'boolean', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RepositoryAnchorId'
+       */
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
