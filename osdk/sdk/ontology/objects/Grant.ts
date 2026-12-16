@@ -1,7 +1,7 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
-import type { ConfinementPolicy } from './ConfinementPolicy.js';
+import type { Folder } from './Folder.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -15,36 +15,34 @@ import type {
   SingleLinkAccessor as $SingleLinkAccessor,
 } from '@osdk/client';
 
-export namespace ConformanceTestSuite {
+export namespace Grant {
   export type PropertyKeys =
-    | 'canonicalTargetId'
+    | 'accessLevel'
     | 'createdAt'
     | 'egressPermitted'
     | 'executionMode'
+    | 'expiresAt'
+    | 'folderId'
     | 'governanceStatus'
-    | 'ontologyVerificationState'
-    | 'policyId'
-    | 'repositoryAnchorId'
-    | 'suiteAllPassed'
-    | 'suiteCoverageRatio'
-    | 'suiteId'
-    | 'suiteLastRunAt'
-    | 'suiteName'
-    | 'suiteTestCount'
+    | 'granteeAppId'
+    | 'grantId'
+    | 'grantState'
+    | 'issuedAt'
+    | 'revokedAt'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly validatedPolicy: $SingleLinkAccessor<ConfinementPolicy>;
+    readonly folder: $SingleLinkAccessor<Folder>;
   }
 
   export interface Props {
     /**
      *   property status: active
      *
-     *   display name: 'CanonicalTargetId'
+     *   display name: 'AccessLevel'
      */
-    readonly canonicalTargetId: $PropType['string'] | undefined;
+    readonly accessLevel: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -66,63 +64,51 @@ export namespace ConformanceTestSuite {
     /**
      *   property status: active
      *
+     *   display name: 'ExpiresAt'
+     */
+    readonly expiresAt: $PropType['timestamp'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'FolderId'
+     */
+    readonly folderId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
      *   display name: 'GovernanceStatus'
      */
     readonly governanceStatus: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'OntologyVerificationState'
+     *   display name: 'GranteeAppId'
      */
-    readonly ontologyVerificationState: $PropType['string'] | undefined;
+    readonly granteeAppId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'PolicyId'
+     *   display name: 'GrantId'
      */
-    readonly policyId: $PropType['string'] | undefined;
+    readonly grantId: $PropType['string'];
     /**
      *   property status: active
      *
-     *   display name: 'RepositoryAnchorId'
+     *   display name: 'GrantState'
      */
-    readonly repositoryAnchorId: $PropType['string'] | undefined;
+    readonly grantState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'SuiteAllPassed'
+     *   display name: 'IssuedAt'
      */
-    readonly suiteAllPassed: $PropType['boolean'] | undefined;
+    readonly issuedAt: $PropType['timestamp'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'SuiteCoverageRatio'
+     *   display name: 'RevokedAt'
      */
-    readonly suiteCoverageRatio: $PropType['double'] | undefined;
-    /**
-     *   property status: active
-     *
-     *   display name: 'SuiteId'
-     */
-    readonly suiteId: $PropType['string'];
-    /**
-     *   property status: active
-     *
-     *   display name: 'SuiteLastRunAt'
-     */
-    readonly suiteLastRunAt: $PropType['timestamp'] | undefined;
-    /**
-     *   property status: active
-     *
-     *   display name: 'SuiteName'
-     */
-    readonly suiteName: $PropType['string'] | undefined;
-    /**
-     *   property status: active
-     *
-     *   display name: 'SuiteTestCount'
-     */
-    readonly suiteTestCount: $PropType['integer'] | undefined;
+    readonly revokedAt: $PropType['timestamp'] | undefined;
     /**
      *   property status: active
      *
@@ -138,35 +124,35 @@ export namespace ConformanceTestSuite {
   }
   export type StrictProps = Props;
 
-  export interface ObjectSet extends $ObjectSet<ConformanceTestSuite, ConformanceTestSuite.ObjectSet> {}
+  export interface ObjectSet extends $ObjectSet<Grant, Grant.ObjectSet> {}
 
   export type OsdkInstance<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof ConformanceTestSuite.Props = keyof ConformanceTestSuite.Props,
-  > = $Osdk.Instance<ConformanceTestSuite, OPTIONS, K>;
+    K extends keyof Grant.Props = keyof Grant.Props,
+  > = $Osdk.Instance<Grant, OPTIONS, K>;
 
   /** @deprecated use OsdkInstance */
   export type OsdkObject<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof ConformanceTestSuite.Props = keyof ConformanceTestSuite.Props,
+    K extends keyof Grant.Props = keyof Grant.Props,
   > = OsdkInstance<OPTIONS, K>;
 }
 
-export interface ConformanceTestSuite extends $ObjectTypeDefinition {
+export interface Grant extends $ObjectTypeDefinition {
   osdkMetadata: typeof $osdkMetadata;
   type: 'object';
-  apiName: 'ConformanceTestSuite';
-  primaryKeyApiName: 'suiteId';
+  apiName: 'Grant';
+  primaryKeyApiName: 'grantId';
   primaryKeyType: 'string';
   __DefinitionMetadata?: {
-    objectSet: ConformanceTestSuite.ObjectSet;
-    props: ConformanceTestSuite.Props;
-    linksType: ConformanceTestSuite.Links;
-    strictProps: ConformanceTestSuite.StrictProps;
-    requiredProps: 'suiteId';
-    apiName: 'ConformanceTestSuite';
-    description: 'A versioned suite of conformance tests (e.g., bounded_conformance.kotoba, confinement_parity_test.cljk) that validates policy enforcement and confinement parity.';
-    displayName: 'Conformance Test Suite';
+    objectSet: Grant.ObjectSet;
+    props: Grant.Props;
+    linksType: Grant.Links;
+    strictProps: Grant.StrictProps;
+    requiredProps: 'grantId';
+    apiName: 'Grant';
+    description: 'Access the user gave another app to one folder, read-only or read-write, until it expires or is revoked.';
+    displayName: 'Grant';
     icon: {
       type: 'blueprint';
       color: '#2D72D2';
@@ -180,18 +166,18 @@ export interface ConformanceTestSuite extends $ObjectTypeDefinition {
       'gov.DomainGovernedArtifact': {};
     };
     links: {
-      validatedPolicy: $ObjectMetadata.Link<ConfinementPolicy, false>;
+      folder: $ObjectMetadata.Link<Folder, false>;
     };
     pluralDisplayName: '';
-    primaryKeyApiName: 'suiteId';
+    primaryKeyApiName: 'grantId';
     primaryKeyType: 'string';
     properties: {
       /**
        *   property status: active
        *
-       *   display name: 'CanonicalTargetId'
+       *   display name: 'AccessLevel'
        */
-      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
+      accessLevel: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -213,63 +199,51 @@ export interface ConformanceTestSuite extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
+       *   display name: 'ExpiresAt'
+       */
+      expiresAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'FolderId'
+       */
+      folderId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
        *   display name: 'GovernanceStatus'
        */
       governanceStatus: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'OntologyVerificationState'
+       *   display name: 'GranteeAppId'
        */
-      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
+      granteeAppId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'PolicyId'
+       *   display name: 'GrantId'
        */
-      policyId: $PropertyDef<'string', 'nullable', 'single'>;
+      grantId: $PropertyDef<'string', 'non-nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'RepositoryAnchorId'
+       *   display name: 'GrantState'
        */
-      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
+      grantState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'SuiteAllPassed'
+       *   display name: 'IssuedAt'
        */
-      suiteAllPassed: $PropertyDef<'boolean', 'nullable', 'single'>;
+      issuedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'SuiteCoverageRatio'
+       *   display name: 'RevokedAt'
        */
-      suiteCoverageRatio: $PropertyDef<'double', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
-       *   display name: 'SuiteId'
-       */
-      suiteId: $PropertyDef<'string', 'non-nullable', 'single'>;
-      /**
-       *   property status: active
-       *
-       *   display name: 'SuiteLastRunAt'
-       */
-      suiteLastRunAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
-       *   display name: 'SuiteName'
-       */
-      suiteName: $PropertyDef<'string', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
-       *   display name: 'SuiteTestCount'
-       */
-      suiteTestCount: $PropertyDef<'integer', 'nullable', 'single'>;
+      revokedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -283,21 +257,21 @@ export interface ConformanceTestSuite extends $ObjectTypeDefinition {
        */
       validationDigest: $PropertyDef<'string', 'nullable', 'single'>;
     };
-    rid: 'ri.ConformanceTestSuite';
+    rid: 'ri.Grant';
     status: 'ACTIVE';
-    titleProperty: 'suiteId';
+    titleProperty: 'grantId';
     type: 'object';
     visibility: undefined;
   };
 }
 
-export const ConformanceTestSuite = {
+export const Grant = {
   type: 'object',
-  apiName: 'ConformanceTestSuite',
+  apiName: 'Grant',
   osdkMetadata: $osdkMetadata,
-  primaryKeyApiName: 'suiteId',
+  primaryKeyApiName: 'grantId',
   primaryKeyType: 'string',
   internalDoNotUseMetadata: {
-    rid: 'ri.ConformanceTestSuite',
+    rid: 'ri.Grant',
   },
-} satisfies ConformanceTestSuite & { internalDoNotUseMetadata: { rid: string } } as ConformanceTestSuite;
+} satisfies Grant & { internalDoNotUseMetadata: { rid: string } } as Grant;

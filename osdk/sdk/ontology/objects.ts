@@ -1,8 +1,8 @@
-export { BrowseCapabilityGrant } from './objects/BrowseCapabilityGrant.js';
-export { BrowseEntry } from './objects/BrowseEntry.js';
-export { CatalogItem } from './objects/CatalogItem.js';
-export { ConfinementPolicy } from './objects/ConfinementPolicy.js';
-export { ConformanceTestSuite } from './objects/ConformanceTestSuite.js';
+export { Entry } from './objects/Entry.js';
+export { Folder } from './objects/Folder.js';
 export { RepositoryAnchor } from './objects/RepositoryAnchor.js';
+export { Grant } from './objects/Grant.js';
+export { File } from './objects/File.js';
 export { SekaiShushuDomain } from './objects/SekaiShushuDomain.js';
 export { SourceProvider } from './objects/SourceProvider.js';
+export { Volume } from './objects/Volume.js';

@@ -1,7 +1,7 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
-import type { BrowseEntry } from './BrowseEntry.js';
+import type { Entry } from './Entry.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -19,7 +19,7 @@ export namespace SekaiShushuDomain {
   export type PropertyKeys = 'canonicalCode' | 'domainId';
 
   export interface Links {
-    readonly appFilesConfinementDomainItems: BrowseEntry.ObjectSet;
+    readonly appFilesConfinementDomainItems: Entry.ObjectSet;
   }
 
   export interface Props {
@@ -76,7 +76,7 @@ export interface SekaiShushuDomain extends $ObjectTypeDefinition {
     interfaceMap: {};
     inverseInterfaceMap: {};
     links: {
-      appFilesConfinementDomainItems: $ObjectMetadata.Link<BrowseEntry, true>;
+      appFilesConfinementDomainItems: $ObjectMetadata.Link<Entry, true>;
     };
     pluralDisplayName: '';
     primaryKeyApiName: 'domainId';

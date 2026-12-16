@@ -1,9 +1,9 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
-import type { CatalogItem } from './CatalogItem.js';
-import type { SourceProvider } from './SourceProvider.js';
-import type { BrowseCapabilityGrant } from './BrowseCapabilityGrant.js';
+import type { Folder } from './Folder.js';
+import type { Volume } from './Volume.js';
+import type { File } from './File.js';
 import type { RepositoryAnchor } from './RepositoryAnchor.js';
 import type { SekaiShushuDomain } from './SekaiShushuDomain.js';
 import type {
@@ -19,31 +19,39 @@ import type {
   SingleLinkAccessor as $SingleLinkAccessor,
 } from '@osdk/client';
 
-export namespace BrowseEntry {
+export namespace Entry {
   export type PropertyKeys =
     | 'canonicalTargetId'
-    | 'catalogItemId'
+    | 'category'
+    | 'contentSha256'
+    | 'copiedFromEntryId'
     | 'createdAt'
     | 'egressPermitted'
     | 'entryId'
-    | 'entryIsHidden'
-    | 'entryKind'
-    | 'entryModifiedAt'
-    | 'entryPath'
-    | 'entrySizeBytes'
+    | 'entryName'
     | 'executionMode'
+    | 'folderId'
     | 'governanceStatus'
-    | 'ontologyVerificationState'
+    | 'hozonFileId'
+    | 'isHidden'
+    | 'lifecycleState'
+    | 'mimeType'
+    | 'modifiedAt'
     | 'repositoryAnchorId'
+    | 'sizeBytes'
+    | 'trashedAt'
     | 'updatedAt'
-    | 'validationDigest';
+    | 'validationDigest'
+    | 'volumeId';
 
   export interface Links {
-    readonly authorizedEntries: BrowseCapabilityGrant.ObjectSet;
     readonly canonicalDomain: $SingleLinkAccessor<SekaiShushuDomain>;
-    readonly promotedCatalogItems: $SingleLinkAccessor<CatalogItem>;
-    readonly providedEntries: SourceProvider.ObjectSet;
+    readonly copiedFrom: $SingleLinkAccessor<Entry>;
+    readonly copies: Entry.ObjectSet;
+    readonly folder: $SingleLinkAccessor<Folder>;
+    readonly hozonFile: $SingleLinkAccessor<File>;
     readonly repositoryAnchor: $SingleLinkAccessor<RepositoryAnchor>;
+    readonly volume: $SingleLinkAccessor<Volume>;
   }
 
   export interface Props {
@@ -56,9 +64,21 @@ export namespace BrowseEntry {
     /**
      *   property status: active
      *
-     *   display name: 'CatalogItemId'
+     *   display name: 'Category'
      */
-    readonly catalogItemId: $PropType['string'] | undefined;
+    readonly category: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'ContentSha256'
+     */
+    readonly contentSha256: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'CopiedFromEntryId'
+     */
+    readonly copiedFromEntryId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -80,33 +100,9 @@ export namespace BrowseEntry {
     /**
      *   property status: active
      *
-     *   display name: 'EntryIsHidden'
+     *   display name: 'EntryName'
      */
-    readonly entryIsHidden: $PropType['boolean'] | undefined;
-    /**
-     *   property status: active
-     *
-     *   display name: 'EntryKind'
-     */
-    readonly entryKind: $PropType['string'] | undefined;
-    /**
-     *   property status: active
-     *
-     *   display name: 'EntryModifiedAt'
-     */
-    readonly entryModifiedAt: $PropType['timestamp'] | undefined;
-    /**
-     *   property status: active
-     *
-     *   display name: 'EntryPath'
-     */
-    readonly entryPath: $PropType['string'] | undefined;
-    /**
-     *   property status: active
-     *
-     *   display name: 'EntrySizeBytes'
-     */
-    readonly entrySizeBytes: $PropType['integer'] | undefined;
+    readonly entryName: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -116,21 +112,63 @@ export namespace BrowseEntry {
     /**
      *   property status: active
      *
+     *   display name: 'FolderId'
+     */
+    readonly folderId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
      *   display name: 'GovernanceStatus'
      */
     readonly governanceStatus: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'OntologyVerificationState'
+     *   display name: 'HozonFileId'
      */
-    readonly ontologyVerificationState: $PropType['string'] | undefined;
+    readonly hozonFileId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'IsHidden'
+     */
+    readonly isHidden: $PropType['boolean'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'LifecycleState'
+     */
+    readonly lifecycleState: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'MimeType'
+     */
+    readonly mimeType: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'ModifiedAt'
+     */
+    readonly modifiedAt: $PropType['timestamp'] | undefined;
     /**
      *   property status: active
      *
      *   display name: 'RepositoryAnchorId'
      */
     readonly repositoryAnchorId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'SizeBytes'
+     */
+    readonly sizeBytes: $PropType['long'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'TrashedAt'
+     */
+    readonly trashedAt: $PropType['timestamp'] | undefined;
     /**
      *   property status: active
      *
@@ -143,38 +181,44 @@ export namespace BrowseEntry {
      *   display name: 'ValidationDigest'
      */
     readonly validationDigest: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'VolumeId'
+     */
+    readonly volumeId: $PropType['string'] | undefined;
   }
   export type StrictProps = Props;
 
-  export interface ObjectSet extends $ObjectSet<BrowseEntry, BrowseEntry.ObjectSet> {}
+  export interface ObjectSet extends $ObjectSet<Entry, Entry.ObjectSet> {}
 
   export type OsdkInstance<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof BrowseEntry.Props = keyof BrowseEntry.Props,
-  > = $Osdk.Instance<BrowseEntry, OPTIONS, K>;
+    K extends keyof Entry.Props = keyof Entry.Props,
+  > = $Osdk.Instance<Entry, OPTIONS, K>;
 
   /** @deprecated use OsdkInstance */
   export type OsdkObject<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof BrowseEntry.Props = keyof BrowseEntry.Props,
+    K extends keyof Entry.Props = keyof Entry.Props,
   > = OsdkInstance<OPTIONS, K>;
 }
 
-export interface BrowseEntry extends $ObjectTypeDefinition {
+export interface Entry extends $ObjectTypeDefinition {
   osdkMetadata: typeof $osdkMetadata;
   type: 'object';
-  apiName: 'BrowseEntry';
+  apiName: 'Entry';
   primaryKeyApiName: 'entryId';
   primaryKeyType: 'string';
   __DefinitionMetadata?: {
-    objectSet: BrowseEntry.ObjectSet;
-    props: BrowseEntry.Props;
-    linksType: BrowseEntry.Links;
-    strictProps: BrowseEntry.StrictProps;
+    objectSet: Entry.ObjectSet;
+    props: Entry.Props;
+    linksType: Entry.Links;
+    strictProps: Entry.StrictProps;
     requiredProps: 'entryId';
-    apiName: 'BrowseEntry';
-    description: 'A single row produced by an fs/browse provider, representing a file or directory visible to the browsing session before promotion to a catalog item.';
-    displayName: 'Browse Entry';
+    apiName: 'Entry';
+    description: 'A file the user sees in the browser, with its size, type, content hash and trash state. Links to the Awai Drive File when the bytes live in hozon.';
+    displayName: 'Entry';
     icon: {
       type: 'blueprint';
       color: '#2D72D2';
@@ -188,11 +232,13 @@ export interface BrowseEntry extends $ObjectTypeDefinition {
       'gov.DomainGovernedArtifact': {};
     };
     links: {
-      authorizedEntries: $ObjectMetadata.Link<BrowseCapabilityGrant, true>;
       canonicalDomain: $ObjectMetadata.Link<SekaiShushuDomain, false>;
-      promotedCatalogItems: $ObjectMetadata.Link<CatalogItem, false>;
-      providedEntries: $ObjectMetadata.Link<SourceProvider, true>;
+      copiedFrom: $ObjectMetadata.Link<Entry, false>;
+      copies: $ObjectMetadata.Link<Entry, true>;
+      folder: $ObjectMetadata.Link<Folder, false>;
+      hozonFile: $ObjectMetadata.Link<File, false>;
       repositoryAnchor: $ObjectMetadata.Link<RepositoryAnchor, false>;
+      volume: $ObjectMetadata.Link<Volume, false>;
     };
     pluralDisplayName: '';
     primaryKeyApiName: 'entryId';
@@ -207,9 +253,21 @@ export interface BrowseEntry extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'CatalogItemId'
+       *   display name: 'Category'
        */
-      catalogItemId: $PropertyDef<'string', 'nullable', 'single'>;
+      category: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'ContentSha256'
+       */
+      contentSha256: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'CopiedFromEntryId'
+       */
+      copiedFromEntryId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -231,33 +289,9 @@ export interface BrowseEntry extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'EntryIsHidden'
+       *   display name: 'EntryName'
        */
-      entryIsHidden: $PropertyDef<'boolean', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
-       *   display name: 'EntryKind'
-       */
-      entryKind: $PropertyDef<'string', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
-       *   display name: 'EntryModifiedAt'
-       */
-      entryModifiedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
-       *   display name: 'EntryPath'
-       */
-      entryPath: $PropertyDef<'string', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
-       *   display name: 'EntrySizeBytes'
-       */
-      entrySizeBytes: $PropertyDef<'integer', 'nullable', 'single'>;
+      entryName: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -267,21 +301,63 @@ export interface BrowseEntry extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
+       *   display name: 'FolderId'
+       */
+      folderId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
        *   display name: 'GovernanceStatus'
        */
       governanceStatus: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'OntologyVerificationState'
+       *   display name: 'HozonFileId'
        */
-      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
+      hozonFileId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'IsHidden'
+       */
+      isHidden: $PropertyDef<'boolean', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'LifecycleState'
+       */
+      lifecycleState: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'MimeType'
+       */
+      mimeType: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'ModifiedAt'
+       */
+      modifiedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
       /**
        *   property status: active
        *
        *   display name: 'RepositoryAnchorId'
        */
       repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'SizeBytes'
+       */
+      sizeBytes: $PropertyDef<'long', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'TrashedAt'
+       */
+      trashedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -294,22 +370,28 @@ export interface BrowseEntry extends $ObjectTypeDefinition {
        *   display name: 'ValidationDigest'
        */
       validationDigest: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'VolumeId'
+       */
+      volumeId: $PropertyDef<'string', 'nullable', 'single'>;
     };
-    rid: 'ri.BrowseEntry';
+    rid: 'ri.Entry';
     status: 'ACTIVE';
-    titleProperty: 'entryId';
+    titleProperty: 'entryName';
     type: 'object';
     visibility: undefined;
   };
 }
 
-export const BrowseEntry = {
+export const Entry = {
   type: 'object',
-  apiName: 'BrowseEntry',
+  apiName: 'Entry',
   osdkMetadata: $osdkMetadata,
   primaryKeyApiName: 'entryId',
   primaryKeyType: 'string',
   internalDoNotUseMetadata: {
-    rid: 'ri.BrowseEntry',
+    rid: 'ri.Entry',
   },
-} satisfies BrowseEntry & { internalDoNotUseMetadata: { rid: string } } as BrowseEntry;
+} satisfies Entry & { internalDoNotUseMetadata: { rid: string } } as Entry;
