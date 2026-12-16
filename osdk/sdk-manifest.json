@@ -1,10 +1,11 @@
 {
   "ontologyRid": "ri.ontology.main.ontology.network-awai-app-fairu-v1",
   "ontologyApiName": "networkAwaiAppFairu",
-  "ontologySha256": "ac84164729fb0b56a34569ad802b295114de040f1674ed59086fc318f43115f9",
-  "ontologyMetadataSha256": "fdefeef5a7d357610185300b175b08500d5e0c47084977a322dbadb80d213266",
-  "sdkTreeSha256": "b909d351335c8cc1fb1065a89f7b637106a9db40244e61f3fdc927bd05af26c2",
-  "fileCount": 21,
+  "ontologySha256": "0a29ed809f4b19078c978f068cd09ce722eadc6e72890dd93b57f8f675ab353a",
+  "ontologyMetadataSha256": "5a38ca3f86e8884fa2c469760b42dd3dfbd95ba3d7e5e52c603cfac3ce950751",
+  "repoMetaOntologySha256": "d1d055c4b955292127dca1a9d9c9fb429369f93ce0fee0d41caa15621ca5ddfa",
+  "sdkTreeSha256": "7ec77ac76c407ce984641df715371d94a536045ebb74ecd8ab095f8b5af779f9",
+  "fileCount": 40,
   "files": [
     {
       "path": "sdk/OntologyMetadata.ts",
@@ -12,31 +13,87 @@
     },
     {
       "path": "sdk/index.ts",
-      "sha256": "5a7bf2b9533f8c8095eaacbda678422ea36e16206dcc23178956c46afd65e2a1"
+      "sha256": "f2b71c667b8e7a80d59581011a6e62e37a354e143c735d970d2d2962742876fc"
     },
     {
       "path": "sdk/ontology/actions.ts",
-      "sha256": "3d708cf6ba9874c1d8df3f9f94bdd2ab21222967dd5562fabddff529b1853c65"
+      "sha256": "9421ed2a753172a1757d91e9c26d5d3a09c8027a32d1abef8f601ec65d66f4b1"
     },
     {
-      "path": "sdk/ontology/actions/enforceConfinementPolicy.ts",
-      "sha256": "4c6b94d6ef6b6dbd63d7d1c655d7c8ecc1b906f5e81964d856c89d4e659cc991"
+      "path": "sdk/ontology/actions/copyEntry.ts",
+      "sha256": "858eda6dfa045061b6a36e322d3e27e8831fcb64c0da89611bec40b04725b70a"
     },
     {
-      "path": "sdk/ontology/actions/promoteEntryToCatalogItem.ts",
-      "sha256": "cb291939540d3bcde199adab24184fba5514da167f4e530f2ef2b1c789d7b3a7"
+      "path": "sdk/ontology/actions/createFolder.ts",
+      "sha256": "81e10ae0e6d8ab7640c6f53795b2265606b02133660a3eb78f82279eeabff0f9"
+    },
+    {
+      "path": "sdk/ontology/actions/deactivateSourceProvider.ts",
+      "sha256": "1d19bae6a8c5a66c419e82845421ff903a4e8d435d3785441edd1dc2866105a3"
+    },
+    {
+      "path": "sdk/ontology/actions/deleteEntry.ts",
+      "sha256": "791d1494bf9353736d7f29e8acb72e0b72ab3c2684331d273523b10c9d0c7b07"
+    },
+    {
+      "path": "sdk/ontology/actions/deleteFolder.ts",
+      "sha256": "5ddc4106f8266bb0c220d61672a116cd6065265d1d5c50a8f3092e00492a7012"
+    },
+    {
+      "path": "sdk/ontology/actions/ejectVolume.ts",
+      "sha256": "73552fe7ebe7828c776a6e9f6cc7cbc42f0f77fc5f9d9da26e8965c3ec25fa7d"
+    },
+    {
+      "path": "sdk/ontology/actions/grantFolderAccess.ts",
+      "sha256": "bed954d82da9376f3ef9223656227497e714731d6281ecc099eca2275cef1d09"
+    },
+    {
+      "path": "sdk/ontology/actions/indexEntry.ts",
+      "sha256": "2c477d3741441c3328ce7125e70b0e8e5a2c399b2d9993b5adadeb6c689315a5"
+    },
+    {
+      "path": "sdk/ontology/actions/linkEntryToHozonFile.ts",
+      "sha256": "204f8b33e502a43bb3bd7b39658aa889a044063323e7e79afde4937e90b5c01a"
+    },
+    {
+      "path": "sdk/ontology/actions/mountVolume.ts",
+      "sha256": "77034ff70f5dabc3513e51c1ec4a851151621bcec80779f0d9b2dabaae2522e6"
+    },
+    {
+      "path": "sdk/ontology/actions/moveEntry.ts",
+      "sha256": "111ba16aaf757a26742a79256133c2c45b153a17343b10ff3225b7dab5f4c079"
     },
     {
       "path": "sdk/ontology/actions/registerSourceProvider.ts",
-      "sha256": "ca43b959815b49d4106f42a167931adf8f431a758d5ad4e993672903fc48402a"
+      "sha256": "fc7052b3e2074f56427ac7f995cf950fbb2c2ca2f6665b85276e86edff33a6ce"
     },
     {
-      "path": "sdk/ontology/actions/revokeBrowseGrant.ts",
-      "sha256": "6df2424cc9ab1e4a1c2136d9fa1274eaa454e947a9359d9587a494cab2112b30"
+      "path": "sdk/ontology/actions/renameEntry.ts",
+      "sha256": "b787117acd9c24028daef24f1423c95c08c9beb445430c005ac22a0877e45cec"
     },
     {
-      "path": "sdk/ontology/actions/runConformanceSuite.ts",
-      "sha256": "628656cbee0c3332294aeacb8e3b5e80265a83ce4bbe2393c7b50ebfcc023c1a"
+      "path": "sdk/ontology/actions/renameFolder.ts",
+      "sha256": "38717a6a07b274d3610a14f7650f3d88270494138d46746250ad4a63e1ffaa5d"
+    },
+    {
+      "path": "sdk/ontology/actions/restoreEntry.ts",
+      "sha256": "189c17ae0c4e01197b08c72c4b68fd9750987b58139e676b76c678c06cb95dc3"
+    },
+    {
+      "path": "sdk/ontology/actions/restoreFolder.ts",
+      "sha256": "b52e762054d6231b741f88b80f088f036cc722259b06fc4b7adf014cee1ba269"
+    },
+    {
+      "path": "sdk/ontology/actions/revokeGrant.ts",
+      "sha256": "72aa44c1880c56d0093b0f035d24e6526ec50022987f4e38b1801d8fc50cdec7"
+    },
+    {
+      "path": "sdk/ontology/actions/trashEntry.ts",
+      "sha256": "3c13c6f681a6202cb54002931a020118512160b1db43d55b43067b3e58a16073"
+    },
+    {
+      "path": "sdk/ontology/actions/trashFolder.ts",
+      "sha256": "d05c1c04b0ea02615a12cc7ba0599ddf5b7abf15bfe84685fd071e3d65059a1c"
     },
     {
       "path": "sdk/ontology/agents.ts",
@@ -52,43 +109,63 @@
     },
     {
       "path": "sdk/ontology/objects.ts",
-      "sha256": "be1502abbf2dc220e1b55d576caa7e22cd1b108171cae542e528b945de1a974f"
+      "sha256": "ac23115a378c6a43c5c246238c5203519eead2752efe185ddc2bf8cad45d41a6"
     },
     {
-      "path": "sdk/ontology/objects/BrowseCapabilityGrant.ts",
-      "sha256": "a0c5091ab45436e182ac7aa59e75b0210432c0cc8e1b2ba97810d5c9df867ba5"
+      "path": "sdk/ontology/objects/Entry.ts",
+      "sha256": "faa866b89488be47e4bb56304e6a24d366a6cbd8812f76a495cc17689e868e64"
     },
     {
-      "path": "sdk/ontology/objects/BrowseEntry.ts",
-      "sha256": "9d790ad5c5912bf46cb9446907ba5b514e8ad6e65e5277c4b4608982340f70c5"
+      "path": "sdk/ontology/objects/File.ts",
+      "sha256": "662359eca2d4db7fe92a8bcc8d98e6ee674f5e8c629b88e8e8abc6a57dfebb6a"
     },
     {
-      "path": "sdk/ontology/objects/CatalogItem.ts",
-      "sha256": "4f163f1be48b7ab467b55f8bb9f426142598ef9e46b83f2d975e0c936ebff8db"
+      "path": "sdk/ontology/objects/Folder.ts",
+      "sha256": "d15d8ba9c92983b28edb4759787b3756182baa8f3b7411b74aacd311d80b91fc"
     },
     {
-      "path": "sdk/ontology/objects/ConfinementPolicy.ts",
-      "sha256": "7929e048e0ba7de8e66979d2e49f3e22f4d1f524c6a19047a99a19202ba74747"
-    },
-    {
-      "path": "sdk/ontology/objects/ConformanceTestSuite.ts",
-      "sha256": "aea517ecbb1da5d4b5f3f11af553dff25e1322a5ecee43e1a616ad983f04bcdb"
+      "path": "sdk/ontology/objects/Grant.ts",
+      "sha256": "d38059b2f97537c92d9a04910b9164c26abb7e48e8555d6b4ae8890bdd1d753f"
     },
     {
       "path": "sdk/ontology/objects/RepositoryAnchor.ts",
-      "sha256": "f68ea56c683cf2def82f19488b1ae2335d1ff71d54fba9db3ab47dc9e983a061"
+      "sha256": "159df10f4e0f8455126356e649bc5767dc5ad63dc46421889c3f401dfec396d2"
     },
     {
       "path": "sdk/ontology/objects/SekaiShushuDomain.ts",
-      "sha256": "1017fb74a531c25fdeba0b34ce2d79c30669e124ef0b5c6b5966f3579d2b2736"
+      "sha256": "3f8cfbc7b26575b3848e976f2e51355f711ae32252fa129d1aa943c95bb3bd7d"
     },
     {
       "path": "sdk/ontology/objects/SourceProvider.ts",
-      "sha256": "84e552f1ef46afb787a44006eb5820c7eb1db1902e382f52946f7666b5e3a298"
+      "sha256": "4b7a080ae25b8149fc9d8cd3035870af4654b352a238a857a24ff213add4f043"
+    },
+    {
+      "path": "sdk/ontology/objects/Volume.ts",
+      "sha256": "8ece9a8be71e15ca5eaa4c2209eb88ef1b9e59f70fa6173a50fc2c29fc3a6fa4"
     },
     {
       "path": "sdk/ontology/queries.ts",
-      "sha256": "8e609bb71c20b858c77f0e9f90bb1319db8477b13f9f965f1a1e18524bf50881"
+      "sha256": "10bf02f8c47fd589db9f2a52d68548efd72ddc103dae7f8da0abe3eadef23ac2"
+    },
+    {
+      "path": "sdk/ontology/queries/duplicateFiles.ts",
+      "sha256": "c9db5a48bdbe43506427cd8f28fc42a629da47f07b9c6d3ceb126b26c5e8ffeb"
+    },
+    {
+      "path": "sdk/ontology/queries/largeFiles.ts",
+      "sha256": "dd9e7de4ed253fb938cee45e0313dcec19f24e54a6f2d7eb8533998d3b20f53a"
+    },
+    {
+      "path": "sdk/ontology/queries/listFolder.ts",
+      "sha256": "39794343fe711ec08c8e33228b68a7ce29a47803ea786d9e10537068c358c6aa"
+    },
+    {
+      "path": "sdk/ontology/queries/listSubfolders.ts",
+      "sha256": "e004f593acf415098f8482f45daf40bd2c5cb53dca1e5ced2e1e83060c076854"
+    },
+    {
+      "path": "sdk/ontology/queries/trashedEntries.ts",
+      "sha256": "aa39dd566fc4fc8d113cda86962d2530752a0fd18fb0a6bebf11c8a3b6c05183"
     }
   ]
 }

@@ -1,7 +1,7 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
-import type { BrowseEntry } from './BrowseEntry.js';
+import type { Volume } from './Volume.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -17,34 +17,24 @@ import type {
 
 export namespace SourceProvider {
   export type PropertyKeys =
-    | 'canonicalTargetId'
     | 'createdAt'
     | 'egressPermitted'
-    | 'entryId'
     | 'executionMode'
     | 'governanceStatus'
-    | 'ontologyVerificationState'
+    | 'lastHeartbeatAt'
     | 'providerActive'
-    | 'providerEndpoint'
     | 'providerId'
-    | 'providerLastHeartbeat'
+    | 'providerKind'
     | 'providerName'
-    | 'providerRegisteredAt'
-    | 'repositoryAnchorId'
+    | 'registeredAt'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly sourceProvider: $SingleLinkAccessor<BrowseEntry>;
+    readonly volumes: Volume.ObjectSet;
   }
 
   export interface Props {
-    /**
-     *   property status: active
-     *
-     *   display name: 'CanonicalTargetId'
-     */
-    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -60,12 +50,6 @@ export namespace SourceProvider {
     /**
      *   property status: active
      *
-     *   display name: 'EntryId'
-     */
-    readonly entryId: $PropType['string'] | undefined;
-    /**
-     *   property status: active
-     *
      *   display name: 'ExecutionMode'
      */
     readonly executionMode: $PropType['string'] | undefined;
@@ -78,9 +62,9 @@ export namespace SourceProvider {
     /**
      *   property status: active
      *
-     *   display name: 'OntologyVerificationState'
+     *   display name: 'LastHeartbeatAt'
      */
-    readonly ontologyVerificationState: $PropType['string'] | undefined;
+    readonly lastHeartbeatAt: $PropType['timestamp'] | undefined;
     /**
      *   property status: active
      *
@@ -90,21 +74,15 @@ export namespace SourceProvider {
     /**
      *   property status: active
      *
-     *   display name: 'ProviderEndpoint'
-     */
-    readonly providerEndpoint: $PropType['string'] | undefined;
-    /**
-     *   property status: active
-     *
      *   display name: 'ProviderId'
      */
     readonly providerId: $PropType['string'];
     /**
      *   property status: active
      *
-     *   display name: 'ProviderLastHeartbeat'
+     *   display name: 'ProviderKind'
      */
-    readonly providerLastHeartbeat: $PropType['timestamp'] | undefined;
+    readonly providerKind: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -114,15 +92,9 @@ export namespace SourceProvider {
     /**
      *   property status: active
      *
-     *   display name: 'ProviderRegisteredAt'
+     *   display name: 'RegisteredAt'
      */
-    readonly providerRegisteredAt: $PropType['timestamp'] | undefined;
-    /**
-     *   property status: active
-     *
-     *   display name: 'RepositoryAnchorId'
-     */
-    readonly repositoryAnchorId: $PropType['string'] | undefined;
+    readonly registeredAt: $PropType['timestamp'] | undefined;
     /**
      *   property status: active
      *
@@ -165,7 +137,7 @@ export interface SourceProvider extends $ObjectTypeDefinition {
     strictProps: SourceProvider.StrictProps;
     requiredProps: 'providerId';
     apiName: 'SourceProvider';
-    description: 'A registered fs/browse provider that supplies rows to app-fairu.model. Providers are capability-scoped and carry no fallback filesystem access.';
+    description: 'A storage provider that supplies volumes to the file browser: the local file system, an Android document provider, or Awai Drive (hozon). Capability-scoped, with no fallback file system access.';
     displayName: 'Source Provider';
     icon: {
       type: 'blueprint';
@@ -180,18 +152,12 @@ export interface SourceProvider extends $ObjectTypeDefinition {
       'gov.DomainGovernedArtifact': {};
     };
     links: {
-      sourceProvider: $ObjectMetadata.Link<BrowseEntry, false>;
+      volumes: $ObjectMetadata.Link<Volume, true>;
     };
     pluralDisplayName: '';
     primaryKeyApiName: 'providerId';
     primaryKeyType: 'string';
     properties: {
-      /**
-       *   property status: active
-       *
-       *   display name: 'CanonicalTargetId'
-       */
-      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -207,12 +173,6 @@ export interface SourceProvider extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'EntryId'
-       */
-      entryId: $PropertyDef<'string', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
        *   display name: 'ExecutionMode'
        */
       executionMode: $PropertyDef<'string', 'nullable', 'single'>;
@@ -225,9 +185,9 @@ export interface SourceProvider extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'OntologyVerificationState'
+       *   display name: 'LastHeartbeatAt'
        */
-      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
+      lastHeartbeatAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -237,21 +197,15 @@ export interface SourceProvider extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'ProviderEndpoint'
-       */
-      providerEndpoint: $PropertyDef<'string', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
        *   display name: 'ProviderId'
        */
       providerId: $PropertyDef<'string', 'non-nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'ProviderLastHeartbeat'
+       *   display name: 'ProviderKind'
        */
-      providerLastHeartbeat: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      providerKind: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -261,15 +215,9 @@ export interface SourceProvider extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'ProviderRegisteredAt'
+       *   display name: 'RegisteredAt'
        */
-      providerRegisteredAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
-       *   display name: 'RepositoryAnchorId'
-       */
-      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
+      registeredAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -285,7 +233,7 @@ export interface SourceProvider extends $ObjectTypeDefinition {
     };
     rid: 'ri.SourceProvider';
     status: 'ACTIVE';
-    titleProperty: 'providerId';
+    titleProperty: 'providerName';
     type: 'object';
     visibility: undefined;
   };

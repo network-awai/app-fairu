@@ -1,7 +1,7 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
-import type { BrowseEntry } from './BrowseEntry.js';
+import type { Entry } from './Entry.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -19,7 +19,7 @@ export namespace RepositoryAnchor {
   export type PropertyKeys = 'org' | 'repoId' | 'verificationState';
 
   export interface Links {
-    readonly appFilesConfinementGovernedRecords: BrowseEntry.ObjectSet;
+    readonly appFilesConfinementGovernedRecords: Entry.ObjectSet;
   }
 
   export interface Props {
@@ -82,7 +82,7 @@ export interface RepositoryAnchor extends $ObjectTypeDefinition {
     interfaceMap: {};
     inverseInterfaceMap: {};
     links: {
-      appFilesConfinementGovernedRecords: $ObjectMetadata.Link<BrowseEntry, true>;
+      appFilesConfinementGovernedRecords: $ObjectMetadata.Link<Entry, true>;
     };
     pluralDisplayName: '';
     primaryKeyApiName: 'repoId';
