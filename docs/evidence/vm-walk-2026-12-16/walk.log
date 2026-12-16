@@ -1,0 +1,23 @@
+2026-12-16T15:15:08.268Z launch main
+2026-12-16T15:15:10.427Z shot 01-browse-empty.png
+2026-12-16T15:15:13.206Z tap {"label":"管理","role":"nav"} @1188,928
+2026-12-16T15:15:14.549Z tap {"text":"サンプルを入れる"} @116,176
+2026-12-16T15:15:17.577Z shot 02-manage-sample.png
+2026-12-16T15:15:18.016Z tap {"label":"閲覧","role":"nav"} @732,928
+2026-12-16T15:15:19.216Z saw {"text":"Internal storage"}
+2026-12-16T15:15:19.780Z shot 03-browse.png
+2026-12-16T15:15:20.245Z tap {"text":"Internal storage"} @986,316
+2026-12-16T15:15:21.584Z tap {"text":"Download"} @990,273
+2026-12-16T15:15:22.785Z saw {"text":"sample-clip.mp4"}
+2026-12-16T15:15:23.496Z shot 04-folder-download.png
+2026-12-16T15:15:23.981Z tap {"text":"sample-clip.mp4"} @990,273
+2026-12-16T15:15:26.481Z shot 05-entry-detail.png
+2026-12-16T15:15:26.584Z back
+2026-12-16T15:15:27.590Z back
+2026-12-16T15:15:28.588Z back
+2026-12-16T15:15:29.950Z tap {"label":"整理","role":"nav"} @884,928
+2026-12-16T15:15:32.808Z shot 06-clean-duplicates-large.png
+2026-12-16T15:15:33.230Z tap {"label":"ゴミ箱","role":"nav"} @1036,928
+2026-12-16T15:15:36.000Z shot 07-trash.png
+2026-12-16T15:15:38.776Z launch network.awai.intent.action.OPEN_OBJECT
+2026-12-16T15:15:40.933Z shot 08-opened-from-drive.png
