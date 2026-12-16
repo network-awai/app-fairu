@@ -16,6 +16,8 @@ export {
   CatalogItem,
   ConfinementPolicy,
   ConformanceTestSuite,
+  RepositoryAnchor,
+  SekaiShushuDomain,
   SourceProvider,
 } from './ontology/objects.js';
 export * as $Objects from './ontology/objects.js';

@@ -11,10 +11,10 @@ import { $osdkMetadata } from '../../OntologyMetadata.js';
 export namespace revokeBrowseGrant {
   // Represents the definition of the parameters for the action
   export type ParamsDefinition = {
-    capabilityName: {
-      displayName: 'CapabilityName';
+    canonicalTargetId: {
+      displayName: 'CanonicalTargetId';
       multiplicity: false;
-      nullable: false;
+      nullable: true;
       type: 'string';
     };
     createdAt: {
@@ -29,6 +29,12 @@ export namespace revokeBrowseGrant {
       nullable: false;
       type: 'boolean';
     };
+    entryId: {
+      displayName: 'EntryId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
     executionMode: {
       displayName: 'ExecutionMode';
       multiplicity: false;
@@ -41,11 +47,11 @@ export namespace revokeBrowseGrant {
       nullable: false;
       type: 'string';
     };
-    grantedScope: {
-      displayName: 'GrantedScope';
+    grantExpiresAt: {
+      displayName: 'GrantExpiresAt';
       multiplicity: false;
-      nullable: false;
-      type: 'string';
+      nullable: true;
+      type: 'timestamp';
     };
     grantId: {
       displayName: 'GrantId';
@@ -53,17 +59,41 @@ export namespace revokeBrowseGrant {
       nullable: false;
       type: 'string';
     };
-    grantStatus: {
-      displayName: 'GrantStatus';
+    grantIssuedAt: {
+      displayName: 'GrantIssuedAt';
+      multiplicity: false;
+      nullable: true;
+      type: 'timestamp';
+    };
+    grantRevoked: {
+      displayName: 'GrantRevoked';
+      multiplicity: false;
+      nullable: false;
+      type: 'boolean';
+    };
+    grantScopePath: {
+      displayName: 'GrantScopePath';
       multiplicity: false;
       nullable: false;
       type: 'string';
     };
-    issuedAt: {
-      displayName: 'IssuedAt';
+    grantSessionToken: {
+      displayName: 'GrantSessionToken';
+      multiplicity: false;
+      nullable: false;
+      type: 'string';
+    };
+    ontologyVerificationState: {
+      displayName: 'OntologyVerificationState';
       multiplicity: false;
       nullable: true;
-      type: 'timestamp';
+      type: 'string';
+    };
+    repositoryAnchorId: {
+      displayName: 'RepositoryAnchorId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
     };
     updatedAt: {
       displayName: 'UpdatedAt';
@@ -80,26 +110,36 @@ export namespace revokeBrowseGrant {
   };
 
   /**
-   * Sets the grantStatus to 'revoked' and records the revocation timestamp, ensuring no browse-fn can use this capability.
+   * Revokes an active browse capability grant, immediately invalidating the session token and blocking further provider access.
    */
   export interface Params {
-    readonly capabilityName: ActionParam.PrimitiveType<'string'>;
+    readonly canonicalTargetId?: ActionParam.PrimitiveType<'string'> | null;
 
     readonly createdAt: ActionParam.PrimitiveType<'timestamp'>;
 
     readonly egressPermitted: ActionParam.PrimitiveType<'boolean'>;
 
+    readonly entryId?: ActionParam.PrimitiveType<'string'> | null;
+
     readonly executionMode: ActionParam.PrimitiveType<'string'>;
 
     readonly governanceStatus: ActionParam.PrimitiveType<'string'>;
 
-    readonly grantedScope: ActionParam.PrimitiveType<'string'>;
+    readonly grantExpiresAt?: ActionParam.PrimitiveType<'timestamp'> | null;
 
     readonly grantId: ActionParam.PrimitiveType<'string'>;
 
-    readonly grantStatus: ActionParam.PrimitiveType<'string'>;
+    readonly grantIssuedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
 
-    readonly issuedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
+    readonly grantRevoked: ActionParam.PrimitiveType<'boolean'>;
+
+    readonly grantScopePath: ActionParam.PrimitiveType<'string'>;
+
+    readonly grantSessionToken: ActionParam.PrimitiveType<'string'>;
+
+    readonly ontologyVerificationState?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly repositoryAnchorId?: ActionParam.PrimitiveType<'string'> | null;
 
     readonly updatedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
 
@@ -109,7 +149,7 @@ export namespace revokeBrowseGrant {
   // Represents a fqn of the action
   export interface Signatures {
     /**
-     * Sets the grantStatus to 'revoked' and records the revocation timestamp, ensuring no browse-fn can use this capability.
+     * Revokes an active browse capability grant, immediately invalidating the session token and blocking further provider access.
      */
     applyAction<OP extends ApplyActionOptions>(
       args: revokeBrowseGrant.Params,
@@ -124,28 +164,33 @@ export namespace revokeBrowseGrant {
 }
 
 /**
- * Sets the grantStatus to 'revoked' and records the revocation timestamp, ensuring no browse-fn can use this capability.
+ * Revokes an active browse capability grant, immediately invalidating the session token and blocking further provider access.
  *
  * **Note on null values:** _For optional parameters, explicitly providing a null value instead of undefined
  * can change the behavior of the applied action. If prefills are configured, null prevents them
  * from being applied. If a parameter modifies an object's property, null will clear the data from
  * the object, whereas undefined would not modify that property._
- * @param {ActionParam.PrimitiveType<"string">} capabilityName
+ * @param {ActionParam.PrimitiveType<"string">} [canonicalTargetId]
  * @param {ActionParam.PrimitiveType<"timestamp">} createdAt
  * @param {ActionParam.PrimitiveType<"boolean">} egressPermitted
+ * @param {ActionParam.PrimitiveType<"string">} [entryId]
  * @param {ActionParam.PrimitiveType<"string">} executionMode
  * @param {ActionParam.PrimitiveType<"string">} governanceStatus
- * @param {ActionParam.PrimitiveType<"string">} grantedScope
+ * @param {ActionParam.PrimitiveType<"timestamp">} [grantExpiresAt]
  * @param {ActionParam.PrimitiveType<"string">} grantId
- * @param {ActionParam.PrimitiveType<"string">} grantStatus
- * @param {ActionParam.PrimitiveType<"timestamp">} [issuedAt]
+ * @param {ActionParam.PrimitiveType<"timestamp">} [grantIssuedAt]
+ * @param {ActionParam.PrimitiveType<"boolean">} grantRevoked
+ * @param {ActionParam.PrimitiveType<"string">} grantScopePath
+ * @param {ActionParam.PrimitiveType<"string">} grantSessionToken
+ * @param {ActionParam.PrimitiveType<"string">} [ontologyVerificationState]
+ * @param {ActionParam.PrimitiveType<"string">} [repositoryAnchorId]
  * @param {ActionParam.PrimitiveType<"timestamp">} [updatedAt]
  * @param {ActionParam.PrimitiveType<"string">} validationDigest
  */
 export interface revokeBrowseGrant extends ActionDefinition<revokeBrowseGrant.Signatures> {
   __DefinitionMetadata?: {
     apiName: 'revokeBrowseGrant';
-    description: "Sets the grantStatus to 'revoked' and records the revocation timestamp, ensuring no browse-fn can use this capability.";
+    description: 'Revokes an active browse capability grant, immediately invalidating the session token and blocking further provider access.';
     displayName: 'Revoke Browse Grant';
     modifiedEntities: {
       BrowseCapabilityGrant: {

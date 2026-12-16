@@ -2,115 +2,135 @@
 ; Conforms to kotoba/oac/v1 S-form (zero EDN reader tags, Data != Authority).
 ; Primary executable OSDK SSOT: osdk/ontology.mts + osdk/runtime.mts
 
-(ontology network.awai.appfilesfinder.ontology
+(ontology network.awai.appfilesconfinement.ontology
   (:version 1)
   (:schema-version "kotoba/oac/v1")
   (:status :active-companion)
-  (:as-of "2026-12-15")
+  (:verification-state :hypothesis)
+  (:as-of "2026-12-16")
   (:authority "network-awai/app-files")
-  (:iri-base "https://itonami.cloud/ns/app-files-finder#")
+  (:iri-base "https://itonami.cloud/ns/app-files-confinement#")
+  (:imports ["lang/ontology-as-code.kotoba" "west-manifest/docs/process-cycle/ontology/oac/governance-core.kotoba" "itonami/ontology/oac-keisan-shushu.kotoba"])
 
-  (class :app-files-finder/BrowseEntry
+  (class :app-files-confinement/BrowseEntry
     (:extends [:kotoba/Resource])
-    (:implements [:app-files-finder/DomainGovernedArtifact])
-    (:primary-key :app-files-finder/entryId)
-    (:required [:app-files-finder/entryId :app-files-finder/entryName :app-files-finder/entryPath :app-files-finder/entryKind :app-files-finder/entrySizeBytes :app-files-finder/entryModifiedAt :app-files-finder/providerId])
-    (:invariant "Every BrowseEntry must have a valid entryKind and entrySizeBytes >= -1.")
-    (:meaning "Defines the bounded state machine for file listing entries, ensuring entries cannot exceed declared bounds."))
+    (:implements [:gov/DomainGovernedArtifact :gov/DomainGovernedArtifact])
+    (:verification-state :hypothesis)
+    (:primary-key :app-files-confinement/entryId)
+    (:required [:app-files-confinement/entryId :app-files-confinement/entryPath :app-files-confinement/entryKind :app-files-confinement/entrySizeBytes :app-files-confinement/entryModifiedAt :app-files-confinement/entryIsHidden :app-files-confinement/catalogItemId])
+    (:invariant "No BrowseEntry may reference a path outside the ConfinementPolicy's allowedRoots or exceed policyMaxDepth.")
+    (:meaning "Invariant enforcer"))
 
-  (class :app-files-finder/CatalogItem
+  (class :app-files-confinement/CatalogItem
     (:extends [:kotoba/Resource])
-    (:implements [:app-files-finder/DomainGovernedArtifact])
-    (:primary-key :app-files-finder/itemId)
-    (:required [:app-files-finder/itemId :app-files-finder/sortKey :app-files-finder/displayLabel :app-files-finder/isSelected :app-files-finder/columnWidth :app-files-finder/entryId])
-    (:invariant "All BrowseEntry.entryPath values must be relative to the active ConfinementPolicy.allowedRoot.")
-    (:meaning "Enforces that no browse-fn can access paths outside the ConfinementPolicy's allowedRoot."))
+    (:implements [:gov/DomainGovernedArtifact :gov/DomainGovernedArtifact])
+    (:verification-state :hypothesis)
+    (:primary-key :app-files-confinement/catalogItemId)
+    (:required [:app-files-confinement/catalogItemId :app-files-confinement/catalogDisplayName :app-files-confinement/catalogSortKey :app-files-confinement/catalogValidationDigest :app-files-confinement/catalogExecutionMode :app-files-confinement/catalogEgressPermitted :app-files-confinement/catalogPromotedAt])
+    (:invariant "A BrowseCapabilityGrant must be non-revoked and unexpired for any BrowseEntry to be produced by a SourceProvider.")
+    (:meaning "Access gate"))
 
-  (class :app-files-finder/ConfinementPolicy
+  (class :app-files-confinement/ConfinementPolicy
     (:extends [:kotoba/Resource])
-    (:implements [:app-files-finder/DomainGovernedArtifact])
-    (:primary-key :app-files-finder/policyId)
-    (:required [:app-files-finder/policyId :app-files-finder/allowedRoot :app-files-finder/denyPatterns :app-files-finder/enforcementEnabled :app-files-finder/policyVersion :app-files-finder/suiteId])
-    (:invariant "A SourceProvider.lastInvokedAt must not exist without a BrowseCapabilityGrant.grantStatus equal to 'granted'.")
-    (:meaning "Guards that SourceProvider invocations only proceed when a matching BrowseCapabilityGrant has status 'granted'."))
+    (:implements [:gov/DomainGovernedArtifact :gov/DomainGovernedArtifact])
+    (:verification-state :hypothesis)
+    (:primary-key :app-files-confinement/policyId)
+    (:required [:app-files-confinement/policyId :app-files-confinement/policyName :app-files-confinement/policyAllowedRoots :app-files-confinement/policyMaxDepth :app-files-confinement/policyReadOnly :app-files-confinement/policyCreatedAt :app-files-confinement/catalogItemId])
+    (:invariant "A CatalogItem's catalogValidationDigest must match the SHA-256 of the ConfinementPolicy that governs it at promotion time.")
+    (:meaning "Integrity anchor"))
 
-  (class :app-files-finder/BrowseCapabilityGrant
+  (class :app-files-confinement/SourceProvider
     (:extends [:kotoba/Resource])
-    (:implements [:app-files-finder/DomainGovernedArtifact])
-    (:primary-key :app-files-finder/grantId)
-    (:required [:app-files-finder/grantId :app-files-finder/capabilityName :app-files-finder/grantedScope :app-files-finder/grantStatus :app-files-finder/issuedAt])
-    (:invariant "Every CatalogItem.sortKey must be derivable from its sourceEntry's entryName and entryKind.")
-    (:meaning "Maps BrowseEntry records into CatalogItem records through the app-files.model transformation."))
+    (:implements [:gov/DomainGovernedArtifact :gov/DomainGovernedArtifact])
+    (:verification-state :hypothesis)
+    (:primary-key :app-files-confinement/providerId)
+    (:required [:app-files-confinement/providerId :app-files-confinement/providerName :app-files-confinement/providerEndpoint :app-files-confinement/providerActive :app-files-confinement/providerRegisteredAt :app-files-confinement/providerLastHeartbeat :app-files-confinement/entryId])
+    (:invariant "catalogEgressPermitted must be false unless an explicit ADR-2608130100 green-cross exception is recorded.")
+    (:meaning "Network boundary"))
 
-  (class :app-files-finder/SourceProvider
+  (class :app-files-confinement/BrowseCapabilityGrant
     (:extends [:kotoba/Resource])
-    (:implements [:app-files-finder/DomainGovernedArtifact])
-    (:primary-key :app-files-finder/providerId)
-    (:required [:app-files-finder/providerId :app-files-finder/providerName :app-files-finder/browseFnRef :app-files-finder/deniedOnMissingGrant :app-files-finder/lastInvokedAt :app-files-finder/grantId :app-files-finder/policyId])
-    (:invariant "A ConfinementPolicy.enforcementEnabled value of true requires all linked ConformanceTestSuite.allPassed to be true.")
-    (:meaning "Validates that confinement parity tests and design quality gates pass before any policy change is deployed."))
+    (:implements [:gov/DomainGovernedArtifact :gov/DomainGovernedArtifact])
+    (:verification-state :hypothesis)
+    (:primary-key :app-files-confinement/grantId)
+    (:required [:app-files-confinement/grantId :app-files-confinement/grantSessionToken :app-files-confinement/grantScopePath :app-files-confinement/grantRevoked :app-files-confinement/grantIssuedAt :app-files-confinement/grantExpiresAt :app-files-confinement/entryId])
+    (:invariant "A SourceProvider with providerActive=false must not appear as sourceProvider on any active BrowseEntry.")
+    (:meaning "Availability monitor"))
 
-  (class :app-files-finder/ConformanceTestSuite
+  (class :app-files-confinement/ConformanceTestSuite
     (:extends [:kotoba/Resource])
-    (:implements [:app-files-finder/DomainGovernedArtifact])
-    (:primary-key :app-files-finder/suiteId)
-    (:required [:app-files-finder/suiteId :app-files-finder/suiteName :app-files-finder/testCount :app-files-finder/allPassed :app-files-finder/lastRunAt])
+    (:implements [:gov/DomainGovernedArtifact :gov/DomainGovernedArtifact])
+    (:verification-state :hypothesis)
+    (:primary-key :app-files-confinement/suiteId)
+    (:required [:app-files-confinement/suiteId :app-files-confinement/suiteName :app-files-confinement/suiteTestCount :app-files-confinement/suiteLastRunAt :app-files-confinement/suiteAllPassed :app-files-confinement/suiteCoverageRatio :app-files-confinement/policyId])
     (:invariant "Data != Authority; requires VALIDATE_ONLY before execution.")
-    (:meaning "A kotoba test suite that validates bounded model behavior, confinement parity, and design quality gates."))
+    (:meaning "A versioned suite of conformance tests (e.g., bounded_conformance.kotoba, confinement_parity_test.cljk) that validates policy enforcement and confinement parity."))
 
-  (relation :app-files-finder/entryBecomesCatalogItem
-    (:from :app-files-finder/BrowseEntry)
-    (:to :app-files-finder/CatalogItem)
-    (:foreign-key :app-files-finder/entryId))
+  (relation :app-files-confinement/promotedFromEntry
+    (:from :app-files-confinement/CatalogItem)
+    (:to :app-files-confinement/BrowseEntry)
+    (:foreign-key :app-files-confinement/catalogItemId))
 
-  (relation :app-files-finder/grantAuthorizesProvider
-    (:from :app-files-finder/BrowseCapabilityGrant)
-    (:to :app-files-finder/SourceProvider)
-    (:foreign-key :app-files-finder/grantId))
+  (relation :app-files-confinement/governedByPolicy
+    (:from :app-files-confinement/CatalogItem)
+    (:to :app-files-confinement/ConfinementPolicy)
+    (:foreign-key :app-files-confinement/catalogItemId))
 
-  (relation :app-files-finder/policyConstrainsProvider
-    (:from :app-files-finder/ConfinementPolicy)
-    (:to :app-files-finder/SourceProvider)
-    (:foreign-key :app-files-finder/policyId))
+  (relation :app-files-confinement/sourcedFromProvider
+    (:from :app-files-confinement/BrowseEntry)
+    (:to :app-files-confinement/SourceProvider)
+    (:foreign-key :app-files-confinement/entryId))
 
-  (relation :app-files-finder/providerProducesEntries
-    (:from :app-files-finder/SourceProvider)
-    (:to :app-files-finder/BrowseEntry)
-    (:foreign-key :app-files-finder/providerId))
+  (relation :app-files-confinement/authorizedByGrant
+    (:from :app-files-confinement/BrowseEntry)
+    (:to :app-files-confinement/BrowseCapabilityGrant)
+    (:foreign-key :app-files-confinement/entryId))
 
-  (relation :app-files-finder/suiteValidatesPolicy
-    (:from :app-files-finder/ConformanceTestSuite)
-    (:to :app-files-finder/ConfinementPolicy)
-    (:foreign-key :app-files-finder/suiteId))
+  (relation :app-files-confinement/validatedBySuite
+    (:from :app-files-confinement/ConfinementPolicy)
+    (:to :app-files-confinement/ConformanceTestSuite)
+    (:foreign-key :app-files-confinement/policyId))
 
-  (action :app-files-finder/promote-entry-to-catalog-item
-    (:target :app-files-finder/CatalogItem)
+  (cross-relation :app-files-confinement/appFilesConfinementToRepositoryAnchor
+    (:from :app-files-confinement/BrowseEntry)
+    (:target-ontology "west-manifest.governance-core")
+    (:to :gov/RepositoryAnchor)
+    (:foreign-key :app-files-confinement/repositoryAnchorId))
+
+  (cross-relation :app-files-confinement/appFilesConfinementToCanonicalParent
+    (:from :app-files-confinement/BrowseEntry)
+    (:target-ontology "itonami.oac.keisan.shushu")
+    (:to :oac/SekaiShushuDomain)
+    (:foreign-key :app-files-confinement/canonicalTargetId))
+
+  (action :app-files-confinement/enforce-confinement-policy
+    (:target :app-files-confinement/ConfinementPolicy)
     (:execution-protocol :validate-only-then-execute)
     (:authority :none-data-only)
-    (:meaning "Transforms a BrowseEntry into a CatalogItem by computing sort keys, display labels, and column widths per the app-files.model pipeline."))
+    (:meaning "Applies a confinement policy to all catalog items governed by it, validating that no entry exceeds allowed roots or depth limits."))
 
-  (action :app-files-finder/revoke-browse-grant
-    (:target :app-files-finder/BrowseCapabilityGrant)
+  (action :app-files-confinement/promote-entry-to-catalog-item
+    (:target :app-files-confinement/CatalogItem)
     (:execution-protocol :validate-only-then-execute)
     (:authority :none-data-only)
-    (:meaning "Sets the grantStatus to 'revoked' and records the revocation timestamp, ensuring no browse-fn can use this capability."))
+    (:meaning "Promotes a browse entry into a governed catalog item, computing the validation digest and assigning an execution mode."))
 
-  (action :app-files-finder/enforce-confinement-policy
-    (:target :app-files-finder/ConfinementPolicy)
+  (action :app-files-confinement/register-source-provider
+    (:target :app-files-confinement/SourceProvider)
     (:execution-protocol :validate-only-then-execute)
     (:authority :none-data-only)
-    (:meaning "Toggles enforcementEnabled and validates that denyPatterns are well-formed glob expressions before activation."))
+    (:meaning "Registers a new fs/browse provider with its endpoint and capability metadata, marking it active for browse sessions."))
 
-  (action :app-files-finder/register-source-provider
-    (:target :app-files-finder/SourceProvider)
+  (action :app-files-confinement/revoke-browse-grant
+    (:target :app-files-confinement/BrowseCapabilityGrant)
     (:execution-protocol :validate-only-then-execute)
     (:authority :none-data-only)
-    (:meaning "Registers a new browse-fn provider with its browseFnRef, setting deniedOnMissingGrant to true by default."))
+    (:meaning "Revokes an active browse capability grant, immediately invalidating the session token and blocking further provider access."))
 
-  (action :app-files-finder/run-conformance-suite
-    (:target :app-files-finder/ConformanceTestSuite)
+  (action :app-files-confinement/run-conformance-suite
+    (:target :app-files-confinement/ConformanceTestSuite)
     (:execution-protocol :validate-only-then-execute)
     (:authority :none-data-only)
-    (:meaning "Executes the kotoba test suite, updating allPassed and lastRunAt based on test results."))
+    (:meaning "Executes all tests in a conformance suite against the current confinement policies and records pass/fail status and coverage."))
 
 )

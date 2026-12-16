@@ -1,8 +1,6 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
-import type { BrowseCapabilityGrant } from './BrowseCapabilityGrant.js';
-import type { ConfinementPolicy } from './ConfinementPolicy.js';
 import type { BrowseEntry } from './BrowseEntry.js';
 import type {
   PropertyKeys as $PropertyKeys,
@@ -19,33 +17,34 @@ import type {
 
 export namespace SourceProvider {
   export type PropertyKeys =
-    | 'browseFnRef'
+    | 'canonicalTargetId'
     | 'createdAt'
-    | 'deniedOnMissingGrant'
     | 'egressPermitted'
+    | 'entryId'
     | 'executionMode'
     | 'governanceStatus'
-    | 'grantId'
-    | 'lastInvokedAt'
-    | 'policyId'
+    | 'ontologyVerificationState'
+    | 'providerActive'
+    | 'providerEndpoint'
     | 'providerId'
+    | 'providerLastHeartbeat'
     | 'providerName'
+    | 'providerRegisteredAt'
+    | 'repositoryAnchorId'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly authorizingGrant: $SingleLinkAccessor<BrowseCapabilityGrant>;
-    readonly governingPolicy: $SingleLinkAccessor<ConfinementPolicy>;
-    readonly producedEntries: BrowseEntry.ObjectSet;
+    readonly sourceProvider: $SingleLinkAccessor<BrowseEntry>;
   }
 
   export interface Props {
     /**
      *   property status: active
      *
-     *   display name: 'BrowseFnRef'
+     *   display name: 'CanonicalTargetId'
      */
-    readonly browseFnRef: $PropType['string'] | undefined;
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -55,15 +54,15 @@ export namespace SourceProvider {
     /**
      *   property status: active
      *
-     *   display name: 'DeniedOnMissingGrant'
-     */
-    readonly deniedOnMissingGrant: $PropType['boolean'] | undefined;
-    /**
-     *   property status: active
-     *
      *   display name: 'EgressPermitted'
      */
     readonly egressPermitted: $PropType['boolean'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'EntryId'
+     */
+    readonly entryId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -79,21 +78,21 @@ export namespace SourceProvider {
     /**
      *   property status: active
      *
-     *   display name: 'GrantId'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly grantId: $PropType['string'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'LastInvokedAt'
+     *   display name: 'ProviderActive'
      */
-    readonly lastInvokedAt: $PropType['timestamp'] | undefined;
+    readonly providerActive: $PropType['boolean'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'PolicyId'
+     *   display name: 'ProviderEndpoint'
      */
-    readonly policyId: $PropType['string'] | undefined;
+    readonly providerEndpoint: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -103,9 +102,27 @@ export namespace SourceProvider {
     /**
      *   property status: active
      *
+     *   display name: 'ProviderLastHeartbeat'
+     */
+    readonly providerLastHeartbeat: $PropType['timestamp'] | undefined;
+    /**
+     *   property status: active
+     *
      *   display name: 'ProviderName'
      */
     readonly providerName: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'ProviderRegisteredAt'
+     */
+    readonly providerRegisteredAt: $PropType['timestamp'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RepositoryAnchorId'
+     */
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -148,7 +165,7 @@ export interface SourceProvider extends $ObjectTypeDefinition {
     strictProps: SourceProvider.StrictProps;
     requiredProps: 'providerId';
     apiName: 'SourceProvider';
-    description: 'A browse-fn provider that app-files.source wraps, producing entries from a host capability without any fallback filesystem read.';
+    description: 'A registered fs/browse provider that supplies rows to app-files.model. Providers are capability-scoped and carry no fallback filesystem access.';
     displayName: 'Source Provider';
     icon: {
       type: 'blueprint';
@@ -157,15 +174,13 @@ export interface SourceProvider extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      authorizingGrant: $ObjectMetadata.Link<BrowseCapabilityGrant, false>;
-      governingPolicy: $ObjectMetadata.Link<ConfinementPolicy, false>;
-      producedEntries: $ObjectMetadata.Link<BrowseEntry, true>;
+      sourceProvider: $ObjectMetadata.Link<BrowseEntry, false>;
     };
     pluralDisplayName: '';
     primaryKeyApiName: 'providerId';
@@ -174,9 +189,9 @@ export interface SourceProvider extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'BrowseFnRef'
+       *   display name: 'CanonicalTargetId'
        */
-      browseFnRef: $PropertyDef<'string', 'nullable', 'single'>;
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -186,15 +201,15 @@ export interface SourceProvider extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'DeniedOnMissingGrant'
-       */
-      deniedOnMissingGrant: $PropertyDef<'boolean', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
        *   display name: 'EgressPermitted'
        */
       egressPermitted: $PropertyDef<'boolean', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'EntryId'
+       */
+      entryId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -210,21 +225,21 @@ export interface SourceProvider extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'GrantId'
+       *   display name: 'OntologyVerificationState'
        */
-      grantId: $PropertyDef<'string', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'LastInvokedAt'
+       *   display name: 'ProviderActive'
        */
-      lastInvokedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      providerActive: $PropertyDef<'boolean', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'PolicyId'
+       *   display name: 'ProviderEndpoint'
        */
-      policyId: $PropertyDef<'string', 'nullable', 'single'>;
+      providerEndpoint: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -234,9 +249,27 @@ export interface SourceProvider extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
+       *   display name: 'ProviderLastHeartbeat'
+       */
+      providerLastHeartbeat: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
        *   display name: 'ProviderName'
        */
       providerName: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'ProviderRegisteredAt'
+       */
+      providerRegisteredAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RepositoryAnchorId'
+       */
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *

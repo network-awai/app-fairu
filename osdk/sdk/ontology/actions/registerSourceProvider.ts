@@ -11,10 +11,10 @@ import { $osdkMetadata } from '../../OntologyMetadata.js';
 export namespace registerSourceProvider {
   // Represents the definition of the parameters for the action
   export type ParamsDefinition = {
-    browseFnRef: {
-      displayName: 'BrowseFnRef';
+    canonicalTargetId: {
+      displayName: 'CanonicalTargetId';
       multiplicity: false;
-      nullable: false;
+      nullable: true;
       type: 'string';
     };
     createdAt: {
@@ -23,17 +23,17 @@ export namespace registerSourceProvider {
       nullable: false;
       type: 'timestamp';
     };
-    deniedOnMissingGrant: {
-      displayName: 'DeniedOnMissingGrant';
-      multiplicity: false;
-      nullable: false;
-      type: 'boolean';
-    };
     egressPermitted: {
       displayName: 'EgressPermitted';
       multiplicity: false;
       nullable: false;
       type: 'boolean';
+    };
+    entryId: {
+      displayName: 'EntryId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
     };
     executionMode: {
       displayName: 'ExecutionMode';
@@ -47,22 +47,22 @@ export namespace registerSourceProvider {
       nullable: false;
       type: 'string';
     };
-    grantId: {
-      displayName: 'GrantId';
+    ontologyVerificationState: {
+      displayName: 'OntologyVerificationState';
       multiplicity: false;
       nullable: true;
       type: 'string';
     };
-    lastInvokedAt: {
-      displayName: 'LastInvokedAt';
+    providerActive: {
+      displayName: 'ProviderActive';
       multiplicity: false;
-      nullable: true;
-      type: 'timestamp';
+      nullable: false;
+      type: 'boolean';
     };
-    policyId: {
-      displayName: 'PolicyId';
+    providerEndpoint: {
+      displayName: 'ProviderEndpoint';
       multiplicity: false;
-      nullable: true;
+      nullable: false;
       type: 'string';
     };
     providerId: {
@@ -71,10 +71,28 @@ export namespace registerSourceProvider {
       nullable: false;
       type: 'string';
     };
+    providerLastHeartbeat: {
+      displayName: 'ProviderLastHeartbeat';
+      multiplicity: false;
+      nullable: true;
+      type: 'timestamp';
+    };
     providerName: {
       displayName: 'ProviderName';
       multiplicity: false;
       nullable: false;
+      type: 'string';
+    };
+    providerRegisteredAt: {
+      displayName: 'ProviderRegisteredAt';
+      multiplicity: false;
+      nullable: true;
+      type: 'timestamp';
+    };
+    repositoryAnchorId: {
+      displayName: 'RepositoryAnchorId';
+      multiplicity: false;
+      nullable: true;
       type: 'string';
     };
     updatedAt: {
@@ -92,30 +110,36 @@ export namespace registerSourceProvider {
   };
 
   /**
-   * Registers a new browse-fn provider with its browseFnRef, setting deniedOnMissingGrant to true by default.
+   * Registers a new fs/browse provider with its endpoint and capability metadata, marking it active for browse sessions.
    */
   export interface Params {
-    readonly browseFnRef: ActionParam.PrimitiveType<'string'>;
+    readonly canonicalTargetId?: ActionParam.PrimitiveType<'string'> | null;
 
     readonly createdAt: ActionParam.PrimitiveType<'timestamp'>;
 
-    readonly deniedOnMissingGrant: ActionParam.PrimitiveType<'boolean'>;
-
     readonly egressPermitted: ActionParam.PrimitiveType<'boolean'>;
+
+    readonly entryId?: ActionParam.PrimitiveType<'string'> | null;
 
     readonly executionMode: ActionParam.PrimitiveType<'string'>;
 
     readonly governanceStatus: ActionParam.PrimitiveType<'string'>;
 
-    readonly grantId?: ActionParam.PrimitiveType<'string'> | null;
+    readonly ontologyVerificationState?: ActionParam.PrimitiveType<'string'> | null;
 
-    readonly lastInvokedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
+    readonly providerActive: ActionParam.PrimitiveType<'boolean'>;
 
-    readonly policyId?: ActionParam.PrimitiveType<'string'> | null;
+    readonly providerEndpoint: ActionParam.PrimitiveType<'string'>;
 
     readonly providerId: ActionParam.PrimitiveType<'string'>;
 
+    readonly providerLastHeartbeat?: ActionParam.PrimitiveType<'timestamp'> | null;
+
     readonly providerName: ActionParam.PrimitiveType<'string'>;
+
+    readonly providerRegisteredAt?: ActionParam.PrimitiveType<'timestamp'> | null;
+
+    readonly repositoryAnchorId?: ActionParam.PrimitiveType<'string'> | null;
 
     readonly updatedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
 
@@ -125,7 +149,7 @@ export namespace registerSourceProvider {
   // Represents a fqn of the action
   export interface Signatures {
     /**
-     * Registers a new browse-fn provider with its browseFnRef, setting deniedOnMissingGrant to true by default.
+     * Registers a new fs/browse provider with its endpoint and capability metadata, marking it active for browse sessions.
      */
     applyAction<OP extends ApplyActionOptions>(
       args: registerSourceProvider.Params,
@@ -140,30 +164,33 @@ export namespace registerSourceProvider {
 }
 
 /**
- * Registers a new browse-fn provider with its browseFnRef, setting deniedOnMissingGrant to true by default.
+ * Registers a new fs/browse provider with its endpoint and capability metadata, marking it active for browse sessions.
  *
  * **Note on null values:** _For optional parameters, explicitly providing a null value instead of undefined
  * can change the behavior of the applied action. If prefills are configured, null prevents them
  * from being applied. If a parameter modifies an object's property, null will clear the data from
  * the object, whereas undefined would not modify that property._
- * @param {ActionParam.PrimitiveType<"string">} browseFnRef
+ * @param {ActionParam.PrimitiveType<"string">} [canonicalTargetId]
  * @param {ActionParam.PrimitiveType<"timestamp">} createdAt
- * @param {ActionParam.PrimitiveType<"boolean">} deniedOnMissingGrant
  * @param {ActionParam.PrimitiveType<"boolean">} egressPermitted
+ * @param {ActionParam.PrimitiveType<"string">} [entryId]
  * @param {ActionParam.PrimitiveType<"string">} executionMode
  * @param {ActionParam.PrimitiveType<"string">} governanceStatus
- * @param {ActionParam.PrimitiveType<"string">} [grantId]
- * @param {ActionParam.PrimitiveType<"timestamp">} [lastInvokedAt]
- * @param {ActionParam.PrimitiveType<"string">} [policyId]
+ * @param {ActionParam.PrimitiveType<"string">} [ontologyVerificationState]
+ * @param {ActionParam.PrimitiveType<"boolean">} providerActive
+ * @param {ActionParam.PrimitiveType<"string">} providerEndpoint
  * @param {ActionParam.PrimitiveType<"string">} providerId
+ * @param {ActionParam.PrimitiveType<"timestamp">} [providerLastHeartbeat]
  * @param {ActionParam.PrimitiveType<"string">} providerName
+ * @param {ActionParam.PrimitiveType<"timestamp">} [providerRegisteredAt]
+ * @param {ActionParam.PrimitiveType<"string">} [repositoryAnchorId]
  * @param {ActionParam.PrimitiveType<"timestamp">} [updatedAt]
  * @param {ActionParam.PrimitiveType<"string">} validationDigest
  */
 export interface registerSourceProvider extends ActionDefinition<registerSourceProvider.Signatures> {
   __DefinitionMetadata?: {
     apiName: 'registerSourceProvider';
-    description: 'Registers a new browse-fn provider with its browseFnRef, setting deniedOnMissingGrant to true by default.';
+    description: 'Registers a new fs/browse provider with its endpoint and capability metadata, marking it active for browse sessions.';
     displayName: 'Register Source Provider';
     modifiedEntities: {
       SourceProvider: {
