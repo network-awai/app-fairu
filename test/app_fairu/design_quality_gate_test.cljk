@@ -1,4 +1,4 @@
-(ns app-files.design-quality-gate-test
+(ns app-fairu.design-quality-gate-test
   "The window is scored, not admired (ADR-2607132300: an unmeasured metric is
   theater).
 
@@ -9,9 +9,9 @@
 
   The empty state is included deliberately. It is the one screen most likely
   to ship unstyled, because it is the one nobody looks at while building."
-  (:require [app-files.model :as model]
-            [app-files.page :as page]
-            [app-files.source :as source]
+  (:require [app-fairu.model :as model]
+            [app-fairu.page :as page]
+            [app-fairu.source :as source]
             [kotoba.test :refer [deftest is testing]]
             [design-quality.audit :as dq]
             [mokuroku-ui.core :as mui]

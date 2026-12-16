@@ -167,7 +167,7 @@ export interface ConfinementPolicy extends $ObjectTypeDefinition {
     strictProps: ConfinementPolicy.StrictProps;
     requiredProps: 'policyId';
     apiName: 'ConfinementPolicy';
-    description: 'A policy document (backed by files-confinement.edn) that constrains what a browse session may read, write, or execute within the app-files domain.';
+    description: 'A policy document (backed by files-confinement.edn) that constrains what a browse session may read, write, or execute within the app-fairu domain.';
     displayName: 'Confinement Policy';
     icon: {
       type: 'blueprint';

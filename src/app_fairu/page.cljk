@@ -1,4 +1,4 @@
-(ns app-files.page
+(ns app-fairu.page
   "SSR entry. The window comes from `mokuroku-ui`; this only says what a file
   row is called and how its values read.
 
@@ -6,7 +6,7 @@
   extracted. Keeping it would have meant nine apps each maintaining their own
   row grid, inspector and status line — and each fixing the same accessibility
   gap separately, or not at all."
-  (:require [app-files.model :as model]
+  (:require [app-fairu.model :as model]
             [kotoba.lang.text :as str]
             [mokuroku.catalog :as catalog]
             [mokuroku-ui.core :as mui]))

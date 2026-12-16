@@ -1,4 +1,4 @@
-(ns app-files.bounded
+(ns app-fairu.bounded
   (:export [new-entry new-listing put-entry entry-count listing-dir]))
 
 ;; The capability-free Kotoba profile of a directory listing.
@@ -15,11 +15,11 @@
 ;; indistinguishably from legitimate ones.
 
 (def entry-type
-  [:record :app-files/entry
+  [:record :app-fairu/entry
    [[:id :keyword] [:parent :keyword] [:kind :keyword]]])
 (def entries-type [:map :keyword [:alias entry-type]])
 (def listing-type
-  [:record :app-files/listing
+  [:record :app-fairu/listing
    [[:dir :keyword] [:entries [:alias entries-type]]]])
 
 (defn new-entry [id :keyword parent :keyword kind :keyword] [:alias entry-type]

@@ -165,7 +165,7 @@ export interface SourceProvider extends $ObjectTypeDefinition {
     strictProps: SourceProvider.StrictProps;
     requiredProps: 'providerId';
     apiName: 'SourceProvider';
-    description: 'A registered fs/browse provider that supplies rows to app-files.model. Providers are capability-scoped and carry no fallback filesystem access.';
+    description: 'A registered fs/browse provider that supplies rows to app-fairu.model. Providers are capability-scoped and carry no fallback filesystem access.';
     displayName: 'Source Provider';
     icon: {
       type: 'blueprint';

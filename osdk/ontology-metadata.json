@@ -1893,7 +1893,7 @@
         "aliases": [],
         "apiName": "ConfinementPolicy",
         "datasources": [],
-        "description": "A policy document (backed by files-confinement.edn) that constrains what a browse session may read, write, or execute within the app-files domain.",
+        "description": "A policy document (backed by files-confinement.edn) that constrains what a browse session may read, write, or execute within the app-fairu domain.",
         "displayName": "Confinement Policy",
         "icon": {
           "color": "#2D72D2",
@@ -2361,7 +2361,7 @@
         "aliases": [],
         "apiName": "SourceProvider",
         "datasources": [],
-        "description": "A registered fs/browse provider that supplies rows to app-files.model. Providers are capability-scoped and carry no fallback filesystem access.",
+        "description": "A registered fs/browse provider that supplies rows to app-fairu.model. Providers are capability-scoped and carry no fallback filesystem access.",
         "displayName": "Source Provider",
         "icon": {
           "color": "#2D72D2",
@@ -2698,10 +2698,10 @@
     }
   },
   "ontology": {
-    "apiName": "networkAwaiAppFiles",
-    "description": "Governed ontology for the app-files Finder-on-mokuroku domain, modelling file-browsing entries, catalog items, confinement policies, source providers, browse grants, and conformance suites under a sha",
+    "apiName": "networkAwaiAppFairu",
+    "description": "Governed ontology for the app-fairu Finder-on-mokuroku domain, modelling file-browsing entries, catalog items, confinement policies, source providers, browse grants, and conformance suites under a sha",
     "displayName": "App Files Confinement Ontology",
-    "rid": "ri.ontology.main.ontology.network-awai-app-files-v1"
+    "rid": "ri.ontology.main.ontology.network-awai-app-fairu-v1"
   },
   "queryTypes": {},
   "sharedPropertyTypes": {

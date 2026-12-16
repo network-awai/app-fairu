@@ -1,4 +1,4 @@
-(ns app-files.confinement-test
+(ns app-fairu.confinement-test
   "The grant covers one directory, and now something checks that.
 
   `-fetch` used to hand the provider's rows straight to `listing->items`. A
@@ -13,8 +13,8 @@
   is now enforced where the real rows are, and the two statements of it are
   kept honest against each other below rather than left to resemble each
   other."
-  (:require [app-files.model :as model]
-            [app-files.source :as source]
+  (:require [app-fairu.model :as model]
+            [app-fairu.source :as source]
             [kotoba.test :refer [deftest is testing]]
             [mokuroku.source :as msource]))
 

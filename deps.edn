@@ -38,9 +38,9 @@
         {:git/url "https://github.com/kotoba-lang/kotoba.git"
          :git/sha "febd87e46c4fc66df9d51b61f717e656e70a17c4"
          :deps/root "lib/kotoba.designQuality"}
-                      ;; The compiler, so `app-files.confinement-parity-test`
+                      ;; The compiler, so `app-fairu.confinement-parity-test`
                       ;; can compile and run the Kotoba core in process and
-                      ;; bind it to `app-files.source/confined?`. Test-only and
+                      ;; bind it to `app-fairu.source/confined?`. Test-only and
                       ;; the same SHA as :kotoba below, which is what compiles
                       ;; the profile in CI -- the gate must run the core CI
                       ;; ships, not a different one.

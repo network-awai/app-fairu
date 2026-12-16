@@ -1226,7 +1226,7 @@
       "ConfinementPolicy": {
         "objectType": {
           "displayMetadata": {
-            "description": "A policy document (backed by files-confinement.edn) that constrains what a browse session may read, write, or execute within the app-files domain.",
+            "description": "A policy document (backed by files-confinement.edn) that constrains what a browse session may read, write, or execute within the app-fairu domain.",
             "displayName": "Confinement Policy",
             "icon": {
               "type": "blueprint",
@@ -1835,7 +1835,7 @@
       "SourceProvider": {
         "objectType": {
           "displayMetadata": {
-            "description": "A registered fs/browse provider that supplies rows to app-files.model. Providers are capability-scoped and carry no fallback filesystem access.",
+            "description": "A registered fs/browse provider that supplies rows to app-fairu.model. Providers are capability-scoped and carry no fallback filesystem access.",
             "displayName": "Source Provider",
             "icon": {
               "type": "blueprint",
