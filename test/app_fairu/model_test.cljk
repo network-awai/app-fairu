@@ -1,6 +1,6 @@
-(ns app-files.model-test
-  (:require [app-files.model :as model]
-            [app-files.source :as source]
+(ns app-fairu.model-test
+  (:require [app-fairu.model :as model]
+            [app-fairu.source :as source]
             [kotoba.lang.text :as str]
             [kotoba.test :refer [deftest is testing]]
             [mokuroku.catalog :as catalog]

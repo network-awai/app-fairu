@@ -26,7 +26,7 @@
 (def expected (js/BigInt 42))
 
 (defn die! [msg]
-  (println (str "ERROR app-files-kotoba: " msg))
+  (println (str "ERROR app-fairu-kotoba: " msg))
   (set! (.-exitCode js/process) 1))
 
 (when (some #(str/blank? (str %)) [web-path wasm-path host-path])
@@ -52,6 +52,6 @@
          (let [result (.. wasm -instance -exports (main))]
            (if (= result expected)
              (when (zero? (or (.-exitCode js/process) 0))
-               (println "app-files-kotoba: bounded Web/Wasm conformance passed"))
+               (println "app-fairu-kotoba: bounded Web/Wasm conformance passed"))
              (die! (str "Wasm result mismatch: expected 42, got " (str result)))))))
       (.catch (fn [e] (die! (.-message e))))))

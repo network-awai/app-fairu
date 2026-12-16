@@ -1,6 +1,6 @@
-;; app-files — itonami（dapp）の aiueos アプリ記述子（notes.edn 形）。
+;; app-fairu — itonami（dapp）の aiueos アプリ記述子（notes.edn 形）。
 ;; 判定コアは aiueos/files_confinement.cljk（grant の confinement 判定）。
-;; 正本は src/app_files/source.cljk（confined? / escapees / confine）+
+;; 正本は src/app_fairu/source.cljk（confined? / escapees / confine）+
 ;; model.cljk（extension / commands）。pure（:effects #{}）。
 {:aiueos/component :app/files-confinement
  :aiueos/kind :app

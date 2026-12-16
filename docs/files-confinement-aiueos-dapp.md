@@ -1,11 +1,11 @@
-# app-files（confinement）— itonami（dapp）上の分散型設計
+# app-fairu（confinement）— itonami（dapp）上の分散型設計
 
 状態: 第 1 スライス実装（2026-10-20）。正本はこの文書。
 追跡: Linear JUN-128（親 JUN-116）。
 
 ## 位置づけ
 
-app-files は Finder —— ディレクトリ一覧を mokuroku items として扱う
+app-fairu は Finder —— ディレクトリ一覧を mokuroku items として扱う
 （`fs/browse` capability の grant は 1 ディレクトリ）。**grant の
 confinement**（一覧に grant 外の行を混ぜない）が中核の判定。
 
@@ -15,7 +15,7 @@ confinement**（一覧に grant 外の行を混ぜない）が中核の判定。
 |---|---|---|
 | 判定コア guest | `aiueos/files_confinement.cljk` — confined（**direct child のみ**。descendant / prefix 兄弟 / ルートは外）/ confine-listing（**escapee が 1 つでもあれば一覧拒否**）/ extension-code（ドットファイルは拡張子無し）/ command-admissible（**open / reveal / copy-path / quicklook のみ** —— rename / trash は実装まで出さない） | **実装済み・実測** |
 | 記述子 | `aiueos/files-confinement.edn` | **実装済み** |
-| parity | `test/app_files/confinement_parity_guest_test.cljk` — **実物の source.cljk / model.cljk**（mokuroku + amu + kotoba-sema を classpath に）で confinement_test の fixture と同じ行を照合 | **実装済み・実測** |
+| parity | `test/app_fairu/confinement_parity_guest_test.cljk` — **実物の source.cljk / model.cljk**（mokuroku + amu + kotoba-sema を classpath に）で confinement_test の fixture と同じ行を照合 | **実装済み・実測** |
 
 実測: `amu test aiueos/files_confinement.cljk` → **15/15**（jvm-kir / js / wasm）。
 parity → 2 tests / 12 assertions / 0 failures。

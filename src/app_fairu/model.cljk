@@ -1,4 +1,4 @@
-(ns app-files.model
+(ns app-fairu.model
   "Finder's domain: a directory listing, as `mokuroku` items.
 
   This namespace performs no I/O. It turns whatever a `fs/browse` provider
@@ -33,7 +33,7 @@
   ([] (descriptor "/"))
   ([dir]
    (source/descriptor
-    {:id :app-files/directory
+    {:id :app-fairu/directory
      :item-kind :file
      :label dir
      :capability capability

@@ -1,6 +1,6 @@
-(ns app-files.bounded-conformance
-  (:require [app-files.bounded :as listing]
-            [app-files.bounded-validate :as validate])
+(ns app-fairu.bounded-conformance
+  (:require [app-fairu.bounded :as listing]
+            [app-fairu.bounded-validate :as validate])
   (:export [main]))
 
 ;; 42 when every case holds; otherwise the number of the case that failed.

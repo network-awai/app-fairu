@@ -2,7 +2,7 @@
   "ファイル confine 判定コア — itonami dapp bundle（pure, :effects #{}）。
 
   Finder の grant（1 ディレクトリ）の confinement 判定（正本:
-  src/app_files/source.cljk の confined? / escapees / confine +
+  src/app_fairu/source.cljk の confined? / escapees / confine +
   model.cljk の extension / commands）:
 
   - **direct child のみが grant 内**（descendant ではない）: /w の一覧に

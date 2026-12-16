@@ -1,4 +1,4 @@
-; Pure Kotoba S-form Companion Ontology for network-awai/app-files
+; Pure Kotoba S-form Companion Ontology for network-awai/app-fairu
 ; Conforms to kotoba/oac/v1 S-form (zero EDN reader tags, Data != Authority).
 ; Primary executable OSDK SSOT: osdk/ontology.mts + osdk/runtime.mts
 
@@ -8,127 +8,127 @@
   (:status :active-companion)
   (:verification-state :hypothesis)
   (:as-of "2026-12-16")
-  (:authority "network-awai/app-files")
-  (:iri-base "https://itonami.cloud/ns/app-files-confinement#")
+  (:authority "network-awai/app-fairu")
+  (:iri-base "https://itonami.cloud/ns/app-fairu-confinement#")
   (:imports ["lang/ontology-as-code.kotoba" "west-manifest/docs/process-cycle/ontology/oac/governance-core.kotoba" "itonami/ontology/oac-keisan-shushu.kotoba"])
 
-  (class :app-files-confinement/BrowseEntry
+  (class :app-fairu-confinement/BrowseEntry
     (:extends [:kotoba/Resource])
     (:implements [:gov/DomainGovernedArtifact :gov/DomainGovernedArtifact])
     (:verification-state :hypothesis)
-    (:primary-key :app-files-confinement/entryId)
-    (:required [:app-files-confinement/entryId :app-files-confinement/entryPath :app-files-confinement/entryKind :app-files-confinement/entrySizeBytes :app-files-confinement/entryModifiedAt :app-files-confinement/entryIsHidden :app-files-confinement/catalogItemId])
+    (:primary-key :app-fairu-confinement/entryId)
+    (:required [:app-fairu-confinement/entryId :app-fairu-confinement/entryPath :app-fairu-confinement/entryKind :app-fairu-confinement/entrySizeBytes :app-fairu-confinement/entryModifiedAt :app-fairu-confinement/entryIsHidden :app-fairu-confinement/catalogItemId])
     (:invariant "No BrowseEntry may reference a path outside the ConfinementPolicy's allowedRoots or exceed policyMaxDepth.")
     (:meaning "Invariant enforcer"))
 
-  (class :app-files-confinement/CatalogItem
+  (class :app-fairu-confinement/CatalogItem
     (:extends [:kotoba/Resource])
     (:implements [:gov/DomainGovernedArtifact :gov/DomainGovernedArtifact])
     (:verification-state :hypothesis)
-    (:primary-key :app-files-confinement/catalogItemId)
-    (:required [:app-files-confinement/catalogItemId :app-files-confinement/catalogDisplayName :app-files-confinement/catalogSortKey :app-files-confinement/catalogValidationDigest :app-files-confinement/catalogExecutionMode :app-files-confinement/catalogEgressPermitted :app-files-confinement/catalogPromotedAt])
+    (:primary-key :app-fairu-confinement/catalogItemId)
+    (:required [:app-fairu-confinement/catalogItemId :app-fairu-confinement/catalogDisplayName :app-fairu-confinement/catalogSortKey :app-fairu-confinement/catalogValidationDigest :app-fairu-confinement/catalogExecutionMode :app-fairu-confinement/catalogEgressPermitted :app-fairu-confinement/catalogPromotedAt])
     (:invariant "A BrowseCapabilityGrant must be non-revoked and unexpired for any BrowseEntry to be produced by a SourceProvider.")
     (:meaning "Access gate"))
 
-  (class :app-files-confinement/ConfinementPolicy
+  (class :app-fairu-confinement/ConfinementPolicy
     (:extends [:kotoba/Resource])
     (:implements [:gov/DomainGovernedArtifact :gov/DomainGovernedArtifact])
     (:verification-state :hypothesis)
-    (:primary-key :app-files-confinement/policyId)
-    (:required [:app-files-confinement/policyId :app-files-confinement/policyName :app-files-confinement/policyAllowedRoots :app-files-confinement/policyMaxDepth :app-files-confinement/policyReadOnly :app-files-confinement/policyCreatedAt :app-files-confinement/catalogItemId])
+    (:primary-key :app-fairu-confinement/policyId)
+    (:required [:app-fairu-confinement/policyId :app-fairu-confinement/policyName :app-fairu-confinement/policyAllowedRoots :app-fairu-confinement/policyMaxDepth :app-fairu-confinement/policyReadOnly :app-fairu-confinement/policyCreatedAt :app-fairu-confinement/catalogItemId])
     (:invariant "A CatalogItem's catalogValidationDigest must match the SHA-256 of the ConfinementPolicy that governs it at promotion time.")
     (:meaning "Integrity anchor"))
 
-  (class :app-files-confinement/SourceProvider
+  (class :app-fairu-confinement/SourceProvider
     (:extends [:kotoba/Resource])
     (:implements [:gov/DomainGovernedArtifact :gov/DomainGovernedArtifact])
     (:verification-state :hypothesis)
-    (:primary-key :app-files-confinement/providerId)
-    (:required [:app-files-confinement/providerId :app-files-confinement/providerName :app-files-confinement/providerEndpoint :app-files-confinement/providerActive :app-files-confinement/providerRegisteredAt :app-files-confinement/providerLastHeartbeat :app-files-confinement/entryId])
+    (:primary-key :app-fairu-confinement/providerId)
+    (:required [:app-fairu-confinement/providerId :app-fairu-confinement/providerName :app-fairu-confinement/providerEndpoint :app-fairu-confinement/providerActive :app-fairu-confinement/providerRegisteredAt :app-fairu-confinement/providerLastHeartbeat :app-fairu-confinement/entryId])
     (:invariant "catalogEgressPermitted must be false unless an explicit ADR-2608130100 green-cross exception is recorded.")
     (:meaning "Network boundary"))
 
-  (class :app-files-confinement/BrowseCapabilityGrant
+  (class :app-fairu-confinement/BrowseCapabilityGrant
     (:extends [:kotoba/Resource])
     (:implements [:gov/DomainGovernedArtifact :gov/DomainGovernedArtifact])
     (:verification-state :hypothesis)
-    (:primary-key :app-files-confinement/grantId)
-    (:required [:app-files-confinement/grantId :app-files-confinement/grantSessionToken :app-files-confinement/grantScopePath :app-files-confinement/grantRevoked :app-files-confinement/grantIssuedAt :app-files-confinement/grantExpiresAt :app-files-confinement/entryId])
+    (:primary-key :app-fairu-confinement/grantId)
+    (:required [:app-fairu-confinement/grantId :app-fairu-confinement/grantSessionToken :app-fairu-confinement/grantScopePath :app-fairu-confinement/grantRevoked :app-fairu-confinement/grantIssuedAt :app-fairu-confinement/grantExpiresAt :app-fairu-confinement/entryId])
     (:invariant "A SourceProvider with providerActive=false must not appear as sourceProvider on any active BrowseEntry.")
     (:meaning "Availability monitor"))
 
-  (class :app-files-confinement/ConformanceTestSuite
+  (class :app-fairu-confinement/ConformanceTestSuite
     (:extends [:kotoba/Resource])
     (:implements [:gov/DomainGovernedArtifact :gov/DomainGovernedArtifact])
     (:verification-state :hypothesis)
-    (:primary-key :app-files-confinement/suiteId)
-    (:required [:app-files-confinement/suiteId :app-files-confinement/suiteName :app-files-confinement/suiteTestCount :app-files-confinement/suiteLastRunAt :app-files-confinement/suiteAllPassed :app-files-confinement/suiteCoverageRatio :app-files-confinement/policyId])
+    (:primary-key :app-fairu-confinement/suiteId)
+    (:required [:app-fairu-confinement/suiteId :app-fairu-confinement/suiteName :app-fairu-confinement/suiteTestCount :app-fairu-confinement/suiteLastRunAt :app-fairu-confinement/suiteAllPassed :app-fairu-confinement/suiteCoverageRatio :app-fairu-confinement/policyId])
     (:invariant "Data != Authority; requires VALIDATE_ONLY before execution.")
     (:meaning "A versioned suite of conformance tests (e.g., bounded_conformance.kotoba, confinement_parity_test.cljk) that validates policy enforcement and confinement parity."))
 
-  (relation :app-files-confinement/promotedFromEntry
-    (:from :app-files-confinement/CatalogItem)
-    (:to :app-files-confinement/BrowseEntry)
-    (:foreign-key :app-files-confinement/catalogItemId))
+  (relation :app-fairu-confinement/promotedFromEntry
+    (:from :app-fairu-confinement/CatalogItem)
+    (:to :app-fairu-confinement/BrowseEntry)
+    (:foreign-key :app-fairu-confinement/catalogItemId))
 
-  (relation :app-files-confinement/governedByPolicy
-    (:from :app-files-confinement/CatalogItem)
-    (:to :app-files-confinement/ConfinementPolicy)
-    (:foreign-key :app-files-confinement/catalogItemId))
+  (relation :app-fairu-confinement/governedByPolicy
+    (:from :app-fairu-confinement/CatalogItem)
+    (:to :app-fairu-confinement/ConfinementPolicy)
+    (:foreign-key :app-fairu-confinement/catalogItemId))
 
-  (relation :app-files-confinement/sourcedFromProvider
-    (:from :app-files-confinement/BrowseEntry)
-    (:to :app-files-confinement/SourceProvider)
-    (:foreign-key :app-files-confinement/entryId))
+  (relation :app-fairu-confinement/sourcedFromProvider
+    (:from :app-fairu-confinement/BrowseEntry)
+    (:to :app-fairu-confinement/SourceProvider)
+    (:foreign-key :app-fairu-confinement/entryId))
 
-  (relation :app-files-confinement/authorizedByGrant
-    (:from :app-files-confinement/BrowseEntry)
-    (:to :app-files-confinement/BrowseCapabilityGrant)
-    (:foreign-key :app-files-confinement/entryId))
+  (relation :app-fairu-confinement/authorizedByGrant
+    (:from :app-fairu-confinement/BrowseEntry)
+    (:to :app-fairu-confinement/BrowseCapabilityGrant)
+    (:foreign-key :app-fairu-confinement/entryId))
 
-  (relation :app-files-confinement/validatedBySuite
-    (:from :app-files-confinement/ConfinementPolicy)
-    (:to :app-files-confinement/ConformanceTestSuite)
-    (:foreign-key :app-files-confinement/policyId))
+  (relation :app-fairu-confinement/validatedBySuite
+    (:from :app-fairu-confinement/ConfinementPolicy)
+    (:to :app-fairu-confinement/ConformanceTestSuite)
+    (:foreign-key :app-fairu-confinement/policyId))
 
-  (cross-relation :app-files-confinement/appFilesConfinementToRepositoryAnchor
-    (:from :app-files-confinement/BrowseEntry)
+  (cross-relation :app-fairu-confinement/appFilesConfinementToRepositoryAnchor
+    (:from :app-fairu-confinement/BrowseEntry)
     (:target-ontology "west-manifest.governance-core")
     (:to :gov/RepositoryAnchor)
-    (:foreign-key :app-files-confinement/repositoryAnchorId))
+    (:foreign-key :app-fairu-confinement/repositoryAnchorId))
 
-  (cross-relation :app-files-confinement/appFilesConfinementToCanonicalParent
-    (:from :app-files-confinement/BrowseEntry)
+  (cross-relation :app-fairu-confinement/appFilesConfinementToCanonicalParent
+    (:from :app-fairu-confinement/BrowseEntry)
     (:target-ontology "itonami.oac.keisan.shushu")
     (:to :oac/SekaiShushuDomain)
-    (:foreign-key :app-files-confinement/canonicalTargetId))
+    (:foreign-key :app-fairu-confinement/canonicalTargetId))
 
-  (action :app-files-confinement/enforce-confinement-policy
-    (:target :app-files-confinement/ConfinementPolicy)
+  (action :app-fairu-confinement/enforce-confinement-policy
+    (:target :app-fairu-confinement/ConfinementPolicy)
     (:execution-protocol :validate-only-then-execute)
     (:authority :none-data-only)
     (:meaning "Applies a confinement policy to all catalog items governed by it, validating that no entry exceeds allowed roots or depth limits."))
 
-  (action :app-files-confinement/promote-entry-to-catalog-item
-    (:target :app-files-confinement/CatalogItem)
+  (action :app-fairu-confinement/promote-entry-to-catalog-item
+    (:target :app-fairu-confinement/CatalogItem)
     (:execution-protocol :validate-only-then-execute)
     (:authority :none-data-only)
     (:meaning "Promotes a browse entry into a governed catalog item, computing the validation digest and assigning an execution mode."))
 
-  (action :app-files-confinement/register-source-provider
-    (:target :app-files-confinement/SourceProvider)
+  (action :app-fairu-confinement/register-source-provider
+    (:target :app-fairu-confinement/SourceProvider)
     (:execution-protocol :validate-only-then-execute)
     (:authority :none-data-only)
     (:meaning "Registers a new fs/browse provider with its endpoint and capability metadata, marking it active for browse sessions."))
 
-  (action :app-files-confinement/revoke-browse-grant
-    (:target :app-files-confinement/BrowseCapabilityGrant)
+  (action :app-fairu-confinement/revoke-browse-grant
+    (:target :app-fairu-confinement/BrowseCapabilityGrant)
     (:execution-protocol :validate-only-then-execute)
     (:authority :none-data-only)
     (:meaning "Revokes an active browse capability grant, immediately invalidating the session token and blocking further provider access."))
 
-  (action :app-files-confinement/run-conformance-suite
-    (:target :app-files-confinement/ConformanceTestSuite)
+  (action :app-fairu-confinement/run-conformance-suite
+    (:target :app-fairu-confinement/ConformanceTestSuite)
     (:execution-protocol :validate-only-then-execute)
     (:authority :none-data-only)
     (:meaning "Executes all tests in a conformance suite against the current confinement policies and records pass/fail status and coverage."))

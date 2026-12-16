@@ -1,4 +1,4 @@
-(ns app-files.source
+(ns app-fairu.source
   "The `fs/browse` seam.
 
   A source here is a function the host supplies: directory path in, entry
@@ -11,7 +11,7 @@
   that was never granted yields `:denied`, and the app says so; it does not
   quietly show an empty directory, which is indistinguishable from a directory
   that is genuinely empty."
-  (:require [app-files.model :as model]
+  (:require [app-fairu.model :as model]
             [kotoba.lang.text :as str]
             [mokuroku.source :as source]))
 
@@ -29,7 +29,7 @@
 ;; `:keyword` where real ids are paths, and its sibling `bounded?` caps a
 ;; listing at eight entries -- which is a fixture bound, not a directory's.
 ;; That module is a bounded profile that proves the property on an abstract
-;; model; this is the same property on the real one. `app-files.confinement-test`
+;; model; this is the same property on the real one. `app-fairu.confinement-test`
 ;; is what keeps the two saying the same thing.
 
 (defn- parent-of

@@ -1,12 +1,12 @@
-(ns app-files.bounded-validate
+(ns app-fairu.bounded-validate
   (:export [confined? known-kinds? bounded? valid?]))
 
 (def entry-type
-  [:record :app-files/entry
+  [:record :app-fairu/entry
    [[:id :keyword] [:parent :keyword] [:kind :keyword]]])
 (def entries-type [:map :keyword [:alias entry-type]])
 (def listing-type
-  [:record :app-files/listing
+  [:record :app-fairu/listing
    [[:dir :keyword] [:entries [:alias entries-type]]]])
 (def pair-type [:vector [:keyword [:alias entry-type]]])
 (def pair-option-type [:option [:alias pair-type]])

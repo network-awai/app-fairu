@@ -1,9 +1,9 @@
-(ns app-files.confinement-parity-test
+(ns app-fairu.confinement-parity-test
   "Binds the two statements of confinement to each other.
 
-  `app-files.source/confined?` is the rule that runs: it takes a granted
+  `app-fairu.source/confined?` is the rule that runs: it takes a granted
   directory and a provider row and decides, by parsing the row's path, whether
-  the row is a direct child. `app-files.bounded-validate/confined?` is the same
+  the row is a direct child. `app-fairu.bounded-validate/confined?` is the same
   rule stated in Kotoba over an abstract model, where an entry carries its
   parent as an explicit `:keyword` and nothing has to be parsed at all. Until
   now nothing made the two agree; they merely resembled each other, and
@@ -72,7 +72,7 @@
   can grow without bound. `a-listing-answers-the-conjunction-of-its-entries`
   then checks the multi-entry form against `every?` over the real rule, inside
   the cap, so the per-entry decomposition is not merely asserted here in prose."
-  (:require [app-files.source :as source]
+  (:require [app-fairu.source :as source]
             [kotoba.io :as io]
             [kotoba.test :refer [deftest is testing]]
             [kotoba.compiler.core :as compiler]
@@ -86,15 +86,15 @@
 ;; `kotoba.kir`; if the pin is advanced, this require moves with it. The
 ;; compiler is a test-only dependency at exactly that SHA -- it is not in
 ;; `:deps` and not on `:paths`, so nothing it provides can reach the library's
-;; runtime, and `app-files.source` does not know it exists.
+;; runtime, and `app-fairu.source` does not know it exists.
 
 (defn- kir [resource]
   (:kir (compiler/compile-source (slurp (io/resource resource)) :js-kotoba-v1)))
 
 ;; Compiled once: compiling twice per test would be the slowest part of the
 ;; suite and would prove nothing extra.
-(def ^:private bounded (delay (kir "app_files/bounded.kotoba")))
-(def ^:private validate (delay (kir "app_files/bounded_validate.kotoba")))
+(def ^:private bounded (delay (kir "app_fairu/bounded.kotoba")))
+(def ^:private validate (delay (kir "app_fairu/bounded_validate.kotoba")))
 
 ;; The listing value is built by the guest's own constructors rather than by
 ;; hand-writing the wire shape here. Records cross as `[type field …]` in

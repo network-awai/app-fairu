@@ -1,4 +1,4 @@
-# app-files
+# app-fairu
 
 **Finder, on `mokuroku`.** Browse a directory: sort it, search it, select in
 it, inspect what is selected, and propose what to do with it.
@@ -12,13 +12,13 @@ selection and command semantics are
 Design: [ADR-2608035000](https://github.com/com-junkawasaki/root/blob/main/90-docs/adr/2608035000-app-standard-application-suite-on-a-shared-catalog-kernel.edn).
 
 ```text
-fs/browse provider  →  app-files.model  →  mokuroku.catalog  →  mokuroku-ui
+fs/browse provider  →  app-fairu.model  →  mokuroku.catalog  →  mokuroku-ui
   (host, capability)     entries→items       sort/select/…        the window
 ```
 
 ## It reads nothing
 
-There is no code path in this repo that opens a directory. `app-files.source`
+There is no code path in this repo that opens a directory. `app-fairu.source`
 takes a `browse-fn` the host supplies, and that function is where the granted
 `fs/browse` capability is spent. There is deliberately no fallback that reads
 the real filesystem when the grant is missing:
@@ -48,7 +48,7 @@ The provider is never asked to lie about what a directory contains.
 
 ## The bounded Kotoba profile proves confinement
 
-`src/app_files/bounded.kotoba` does **not** re-model the folder tree —
+`src/app_fairu/bounded.kotoba` does **not** re-model the folder tree —
 `kotoba-lang/drive` already does that, and a second copy would be a second
 source of truth. It proves the property that is specific to *browsing*:
 
@@ -58,13 +58,13 @@ source of truth. It proves the property that is specific to *browsing*:
 `fs/browse` is granted per directory. A provider returning a row parented
 elsewhere would hand the app rows it was never authorised to show, rendered
 indistinguishably from legitimate ones.
-`test/app_files/bounded_conformance.kotoba` runs both polarities — confinement
+`test/app_fairu/bounded_conformance.kotoba` runs both polarities — confinement
 must *fail* on a listing containing an escaped row and *hold* on a clean one —
 so a validator that always answered one way could not pass it.
 
 ## Measured, not admired
 
-`test/app_files/design_quality_gate_test.cljk` renders the real `->page`
+`test/app_fairu/design_quality_gate_test.cljk` renders the real `->page`
 output for three states and scores the emitted HTML with
 [`design-quality`](https://github.com/kotoba-lang/design-quality)'s
 deterministic 12-axis HIG/WCAG rubric. The empty state is included on purpose:
@@ -95,11 +95,11 @@ kbb -M:test          # pinned git deps
 kbb -M:lint
 
 mkdir -p target/kotoba
-kbb -M:kotoba compile test/app_files/bounded_conformance.kotoba \
-  --source-path src --target js-browser --output target/kotoba/app-files.mjs
-kbb -M:kotoba compile test/app_files/bounded_conformance.kotoba \
-  --source-path src --target wasm32-browser --output target/kotoba/app-files.wasm
+kbb -M:kotoba compile test/app_fairu/bounded_conformance.kotoba \
+  --source-path src --target js-browser --output target/kotoba/app-fairu.mjs
+kbb -M:kotoba compile test/app_fairu/bounded_conformance.kotoba \
+  --source-path src --target wasm32-browser --output target/kotoba/app-fairu.wasm
 compiler_src="$(kbb -Spath -M:kotoba | tr ':' '\n' | grep '/compiler/' | head -1)"
-kbb --backend sci scripts/verify-kotoba.cljk target/kotoba/app-files.mjs \
-  target/kotoba/app-files.wasm "$(dirname "$compiler_src")/runtime/browser-host.mjs"
+kbb --backend sci scripts/verify-kotoba.cljk target/kotoba/app-fairu.mjs \
+  target/kotoba/app-fairu.wasm "$(dirname "$compiler_src")/runtime/browser-host.mjs"
 ```

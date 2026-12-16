@@ -1,10 +1,10 @@
-(ns app-files.confinement-parity-guest-test
+(ns app-fairu.confinement-parity-guest-test
   "aiueos/files_confinement.cljk（判定コア）と実物の source.cljk / model.cljk
   の parity。confinement_test の fixture と同じ行で confined? / escapees /
   extension / commands が guest の判定と一致する。"
   (:require [clojure.test :refer [deftest is testing]]
-            [app-files.model :as model]
-            [app-files.source :as source]))
+            [app-fairu.model :as model]
+            [app-fairu.source :as source]))
 
 (def inside
   [{:path "/w/README.md" :name "README.md" :size 10 :modified 1}
