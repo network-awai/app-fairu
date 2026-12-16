@@ -9,17 +9,19 @@ import {
   CROSS_ONTOLOGY_MODE,
   OBJECT_TYPE_PRIMARY_KEYS,
   ONTOLOGY_RID,
+  REPO_FULL_NAME,
   REPO_META_NAMESPACE,
   REPO_META_OBJECT_TYPES,
   type ActionApiName,
 } from "./constants.mts";
 import { QUERIES } from "./domain.mts";
+import { FIXTURE_STEPS } from "./fixtures.mts";
 import { computeValidationDigest, createDomainOsdkRuntime, getSchemaSummary } from "./runtime.mts";
 
 const osdkDir = import.meta.dirname;
 const readJson = (name: string) => JSON.parse(readFileSync(join(osdkDir, name), "utf8"));
 
-describe("network-awai/app-fairu Palantir OSDK & Kotoba OaC", () => {
+describe(`${REPO_FULL_NAME} Palantir OSDK & Kotoba OaC`, () => {
   it("matches compiled ontology IR, generated SDK manifest, and Kotoba OaC companion", () => {
     const manifest = readJson("sdk-manifest.json") as {
       ontologyRid: string;
@@ -97,29 +99,24 @@ describe("network-awai/app-fairu Palantir OSDK & Kotoba OaC", () => {
 
   it("enforces VALIDATE_ONLY -> VALIDATE_AND_EXECUTE and Green-Cross fail-closed", () => {
     const runtime = createDomainOsdkRuntime();
-    const action: ActionApiName = "register-source-provider";
+    // The first fixture step creates an object with no prerequisites.
+    const [action, firstParams] = FIXTURE_STEPS[0] as [ActionApiName, Record<string, unknown>];
     const binding = ACTION_BINDINGS[action];
 
     assert.equal(runtime.executeAction(action, "VALIDATE_ONLY", { egressPermitted: false }).ok, false);
-    assert.equal(runtime.executeAction(action, "VALIDATE_ONLY", { [binding.primaryKey]: "id-1", egressPermitted: true }).ok, false);
-    assert.equal(
-      runtime.executeAction(action, "VALIDATE_ONLY", { [binding.primaryKey]: "id-secret-key", egressPermitted: false, token: "synthetic-redacted-key" }).ok,
-      false,
-    );
-    assert.equal(
-      runtime.executeAction(action, "VALIDATE_ONLY", {
-        [binding.primaryKey]: "id-secret-val",
-        egressPermitted: false,
-        providerName: ["ghp", "syntheticTest00000000000000000"].join("_"),
-      }).ok,
-      false,
-    );
+    const egress = runtime.executeAction(action, "VALIDATE_ONLY", { ...firstParams, egressPermitted: true });
+    assert.match(egress.reason ?? "", /Green-Cross/);
+    const secretKey = runtime.executeAction(action, "VALIDATE_ONLY", { ...firstParams, egressPermitted: false, token: "synthetic-redacted-key" });
+    assert.match(secretKey.reason ?? "", /Credential Cards/);
+    const secretValue = runtime.executeAction(action, "VALIDATE_ONLY", {
+      ...firstParams,
+      egressPermitted: false,
+      note: ["ghp", "syntheticTest00000000000000000"].join("_"),
+    });
+    assert.match(secretValue.reason ?? "", /Credential Cards/);
 
     const payload: Record<string, unknown> = {
-      [binding.primaryKey]: "id-valid-001",
-      providerName: "Synthetic provider",
-      providerKind: "local-fs",
-      registeredAt: "2026-12-15T00:00:00.000Z",
+      ...firstParams,
       egressPermitted: false,
       executionMode: "VALIDATE_ONLY",
       governanceStatus: "admitted",
@@ -137,7 +134,7 @@ describe("network-awai/app-fairu Palantir OSDK & Kotoba OaC", () => {
 
     assert.equal(runtime.executeAction(action, "VALIDATE_AND_EXECUTE", payload).ok, false, "duplicate rejected");
     assert.equal(
-      runtime.executeAction(action, "VALIDATE_AND_EXECUTE", { ...payload, providerName: "tampered" }).ok,
+      runtime.executeAction(action, "VALIDATE_AND_EXECUTE", { ...payload, createdAt: "2026-12-14T00:00:00.000Z" }).ok,
       false,
       "digest mismatch rejected",
     );

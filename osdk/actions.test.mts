@@ -1,7 +1,7 @@
 // One accepted and one rejected case per action type, on synthetic fixtures.
 import assert from "node:assert/strict";
 import { describe, it } from "node:test";
-import { ACTION_BINDINGS, type ActionApiName } from "./constants.mts";
+import { ACTION_BINDINGS, REPO_FULL_NAME, type ActionApiName } from "./constants.mts";
 import { FIXED_NOW, seedFixture } from "./fixtures.mts";
 import { createDomainOsdkRuntime, type DomainOsdkRuntime } from "./runtime.mts";
 
@@ -160,7 +160,7 @@ const ACTION_CASES: Record<ActionApiName, ActionCase> = {
   },
 };
 
-describe("network-awai/app-fairu action types", () => {
+describe(`${REPO_FULL_NAME} action types`, () => {
   it("has a test case for every action type", () => {
     assert.deepEqual(Object.keys(ACTION_CASES).sort(), Object.keys(ACTION_BINDINGS).sort());
   });

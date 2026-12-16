@@ -1,6 +1,7 @@
 // One test per Function (query type), on synthetic fixtures.
 import assert from "node:assert/strict";
 import { describe, it } from "node:test";
+import { REPO_FULL_NAME } from "./constants.mts";
 import { QUERIES } from "./domain.mts";
 import { FIXED_NOW, seedFixture } from "./fixtures.mts";
 import { createDomainOsdkRuntime, type DomainOsdkRuntime } from "./runtime.mts";
@@ -47,7 +48,7 @@ const QUERY_TESTS: Record<string, () => void> = {
   },
 };
 
-describe("network-awai/app-fairu query types (Functions)", () => {
+describe(`${REPO_FULL_NAME} query types (Functions)`, () => {
   it("has a test for every Function", () => {
     assert.deepEqual(Object.keys(QUERY_TESTS).sort(), QUERIES.map((q) => q.apiName).sort());
   });
