@@ -15,19 +15,19 @@
     (:extends [:kotoba/Resource])
     (:primary-key :app-fairu-repo-meta/CatalogItem.catalogItemId)
     (:properties [:catalogItemId :catalogDisplayName :catalogSortKey :catalogValidationDigest :catalogExecutionMode :catalogEgressPermitted :catalogPromotedAt :createdAt :updatedAt])
-    (:meaning "A promoted, governed catalog entry that mokuroku can sort, filter, and select. Catalog items carry a validation digest binding them to a specific confinement policy."))
+    (:meaning "A promoted, governed catalog entry that Fairu can sort, filter, and select. Catalog items carry a validation digest binding them to a specific confinement policy."))
 
   (class :app-fairu-repo-meta/ConfinementPolicy
     (:extends [:kotoba/Resource])
     (:primary-key :app-fairu-repo-meta/ConfinementPolicy.policyId)
     (:properties [:policyId :policyName :policyAllowedRoots :policyMaxDepth :policyReadOnly :policyCreatedAt :catalogItemId :createdAt :updatedAt])
-    (:meaning "A policy document (backed by files-confinement.edn) that constrains what a browse session may read, write, or execute within the app-fairu domain."))
+    (:meaning "A policy document that constrains what a Fairu browse session may read, write, or execute within the app-fairu domain."))
 
   (class :app-fairu-repo-meta/ConformanceTestSuite
     (:extends [:kotoba/Resource])
     (:primary-key :app-fairu-repo-meta/ConformanceTestSuite.suiteId)
     (:properties [:suiteId :suiteName :suiteTestCount :suiteLastRunAt :suiteAllPassed :suiteCoverageRatio :policyId :createdAt :updatedAt])
-    (:meaning "A versioned suite of conformance tests (e.g., bounded_conformance.kotoba, confinement_parity_test.cljk) that validates policy enforcement and confinement parity."))
+    (:meaning "A versioned suite of conformance tests that validates Fairu policy enforcement and confinement behavior."))
 
   (relation :app-fairu-repo-meta/catalogItemGovernedByPolicy
     (:from :app-fairu-repo-meta/ConfinementPolicy)

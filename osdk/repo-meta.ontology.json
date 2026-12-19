@@ -4,7 +4,7 @@
       "repometa.CatalogItem": {
         "objectType": {
           "displayMetadata": {
-            "description": "A promoted, governed catalog entry that mokuroku can sort, filter, and select. Catalog items carry a validation digest binding them to a specific confinement policy.",
+            "description": "A promoted, governed catalog entry that Fairu can sort, filter, and select. Catalog items carry a validation digest binding them to a specific confinement policy.",
             "displayName": "Catalog Item",
             "icon": {
               "type": "blueprint",
@@ -350,7 +350,7 @@
       "repometa.ConfinementPolicy": {
         "objectType": {
           "displayMetadata": {
-            "description": "A policy document (backed by files-confinement.edn) that constrains what a browse session may read, write, or execute within the app-fairu domain.",
+            "description": "A policy document that constrains what a Fairu browse session may read, write, or execute within the app-fairu domain.",
             "displayName": "Confinement Policy",
             "icon": {
               "type": "blueprint",
@@ -692,7 +692,7 @@
       "repometa.ConformanceTestSuite": {
         "objectType": {
           "displayMetadata": {
-            "description": "A versioned suite of conformance tests (e.g., bounded_conformance.kotoba, confinement_parity_test.cljk) that validates policy enforcement and confinement parity.",
+            "description": "A versioned suite of conformance tests that validates Fairu policy enforcement and confinement behavior.",
             "displayName": "Conformance Test Suite",
             "icon": {
               "type": "blueprint",
