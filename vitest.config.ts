@@ -8,8 +8,11 @@ process.env.TZ = "Asia/Tokyo";
 export default defineConfig({
   plugins: [react()],
   resolve: {
-    alias: { "@app/osdk": resolve(import.meta.dirname, "osdk/sdk/index.ts") },
-    dedupe: ["@osdk/client", "@osdk/api"],
+    alias: {
+      "@app/osdk": resolve(import.meta.dirname, "osdk/sdk/index.ts"),
+      "@awai/ui/react": resolve(import.meta.dirname, "vendor/awai-ui/react/index.js"),
+    },
+    dedupe: ["@osdk/client", "@osdk/api", "@osdk/react", "@osdk/react-components", "react", "react-dom"],
   },
   test: {
     environment: "happy-dom",
@@ -17,5 +20,6 @@ export default defineConfig({
     include: ["test/unit/**/*.test.{ts,tsx}"],
     setupFiles: ["test/unit/setup.ts"],
     testTimeout: 20000,
+    server: { deps: { inline: ["@osdk/react-components", /^@blueprintjs\//] } },
   },
 });

@@ -1,20 +1,6 @@
 // 閲覧: storage volumes with their space, file categories, and one folder's
 // contents (Functions listSubfolders / listFolder).
-import {
-  createFolder,
-  ejectVolume,
-  Entry,
-  Folder,
-  grantFolderAccess,
-  indexEntry,
-  listFolder,
-  listSubfolders,
-  mountVolume,
-  renameFolder,
-  SourceProvider,
-  trashFolder,
-  Volume,
-} from "@app/osdk";
+import {createFolder, ejectVolume, Entry, Folder, grantFolderAccess, indexEntry, listFolder, listSubfolders, mountVolume, renameFolder, SourceProvider, trashFolder, Volume} from "@app/osdk";
 import { useOsdkObject, useOsdkObjects } from "@osdk/react";
 import { useState } from "react";
 import { useFunctionObjects } from "../osdk/useFunctionObjects";

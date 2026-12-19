@@ -1,23 +1,6 @@
 // 整理 (large files, duplicates), ゴミ箱 and 管理 (sources and folder
 // permissions for other apps).
-import {
-  deactivateSourceProvider,
-  deleteEntry,
-  deleteFolder,
-  duplicateFiles,
-  Entry,
-  Folder,
-  Grant,
-  largeFiles,
-  registerSourceProvider,
-  restoreEntry,
-  restoreFolder,
-  revokeGrant,
-  SourceProvider,
-  trashedEntries,
-  trashEntry,
-  Volume,
-} from "@app/osdk";
+import {deactivateSourceProvider, deleteEntry, deleteFolder, duplicateFiles, Entry, Folder, Grant, largeFiles, registerSourceProvider, restoreEntry, restoreFolder, revokeGrant, SourceProvider, trashedEntries, trashEntry, Volume} from "@app/osdk";
 import { useOsdkObjects } from "@osdk/react";
 import { useMemo, useState } from "react";
 import { useFunctionObjects } from "../osdk/useFunctionObjects";

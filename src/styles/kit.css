@@ -1,0 +1,4 @@
+.awai-native-host { min-block-size: 100dvh; }
+.kit-toast:empty { display: none; }
+.kit-toast { position: fixed; inset-inline: 16px; inset-block-end: calc(96px + env(safe-area-inset-bottom, 0px)); z-index: 30; max-inline-size: 560px; margin-inline: auto; padding: 12px 16px; border-radius: var(--awai-radius-medium); background: var(--awai-surface); color: var(--awai-text); box-shadow: 0 2px 8px rgb(0 0 0 / .2); }
+.app-notice--error { color: var(--awai-error); }
