@@ -3,7 +3,7 @@ import userEvent from "@testing-library/user-event";
 import { describe, expect, it } from "vitest";
 import { ACTION_BINDINGS } from "../../osdk/constants.mts";
 import { QUERIES } from "../../osdk/domain.mts";
-import { App, FAIRU_REASONS } from "../../src/App";
+import { App } from "../../src/App";
 import { renderApp, usedApiNames, type Harness } from "./harness";
 
 const reached = { actions: new Set<string>(), queries: new Set<string>() };
@@ -16,7 +16,7 @@ function track(h: Harness) {
 }
 
 async function start(options = {}) {
-  const h = await renderApp(App, { reasons: FAIRU_REASONS, ...options });
+  const h = await renderApp(App, options);
   return { h, user: userEvent.setup(), done: track(h) };
 }
 

@@ -1,5 +1,21 @@
-import "./ui/app.css";
-import { App, FAIRU_REASONS } from "./App";
-import { startApp } from "./osdk/startApp";
+import "@osdk/react-components/styles.css";
+import "@awai/ui/style.css";
+import "../vendor/awai-ui/kotoba-client-consent.css";
+import "./styles/kit.css";
+import "./styles/fairu.css";
+import { StrictMode } from "react";
+import { createRoot } from "react-dom/client";
+import { App } from "./App.js";
+import { createAwaiHost } from "./osdk/awaiHost.js";
+import { LocalOntologyEngine, type OntologyMetadataJson } from "./osdk/localOntologyEngine.js";
+import metadata from "../osdk/ontology-metadata.json";
 
-void startApp("network.awai.fairu", App, FAIRU_REASONS);
+const root = document.getElementById("root");
+if (!root) throw new Error("missing #root");
+document.documentElement.classList.add("awai-ui");
+const host = createAwaiHost("network.awai.fairu");
+await host.initialize();
+const engine = new LocalOntologyEngine({ metadata: metadata as unknown as OntologyMetadataJson, store: host.shell });
+await engine.load();
+const initialOpen = await host.pendingOpen();
+createRoot(root).render(<StrictMode><App client={engine.createClient()} engine={engine} host={host} initialOpen={initialOpen} /></StrictMode>);

@@ -1,6 +1,6 @@
 // One file: details, rename, move, copy, trash, and the link to Awai Drive
 // (opened in the hozon app, never embedded).
-import { copyEntry, Entry, Folder, linkEntryToHozonFile, moveEntry, renameEntry, trashEntry, Volume } from "@app/osdk";
+import {copyEntry, Entry, Folder, linkEntryToHozonFile, moveEntry, renameEntry, trashEntry, Volume} from "@app/osdk";
 import { useOsdkObject, useOsdkObjects } from "@osdk/react";
 import { useState } from "react";
 import { AppBar, Button, Confirm, Empty, Loading, TextPrompt, formatBytes, formatDateTime, newId, useAction, useOpenInApp } from "../ui/kit";

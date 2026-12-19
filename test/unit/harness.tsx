@@ -1,15 +1,13 @@
 // Renders an app on the real on-device engine and @osdk/client with the
 // repo's synthetic fixture loaded through the OSDK actions.
 // Shared verbatim by app-hozon, app-fairu and app-shashin.
-import { OsdkProvider } from "@osdk/react";
 import { render } from "@testing-library/react";
 import type { ComponentType } from "react";
 import metadata from "../../osdk/ontology-metadata.json";
 import type { AwaiAppName, AwaiHost, ObjectRef } from "../../src/osdk/awaiHost";
 import { LocalOntologyEngine, type OntologyMetadataJson, type RecordStore } from "../../src/osdk/localOntologyEngine";
 import { loadSample } from "../../src/osdk/sample";
-import type { RootProps } from "../../src/osdk/startApp";
-import { AppProvider } from "../../src/ui/kit";
+import type { AppProps } from "../../src/App";
 
 export function memoryStore(): RecordStore {
   let revision = 0;
@@ -33,7 +31,7 @@ export interface Harness {
 }
 
 export async function renderApp(
-  Root: ComponentType<RootProps>,
+  Root: ComponentType<AppProps>,
   options: { sample?: boolean; initialOpen?: ObjectRef | null; reasons?: ReadonlyArray<readonly [RegExp, string]> } = {},
 ): Promise<Harness> {
   const engine = new LocalOntologyEngine({ metadata: metadata as unknown as OntologyMetadataJson, store: memoryStore() });
@@ -53,11 +51,7 @@ export async function renderApp(
     },
   } as unknown as AwaiHost;
   render(
-    <OsdkProvider client={client}>
-      <AppProvider host={host} reasons={options.reasons}>
-        <Root engine={engine} initialOpen={options.initialOpen ?? null} />
-      </AppProvider>
-    </OsdkProvider>,
+    <Root client={client} engine={engine} host={host} initialOpen={options.initialOpen ?? null} />,
   );
   return { engine, opened };
 }
