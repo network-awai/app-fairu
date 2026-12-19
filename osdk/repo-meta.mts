@@ -9,7 +9,7 @@ export const objCatalogItem = defineObject({
   apiName: "CatalogItem",
   displayName: "Catalog Item",
   pluralDisplayName: "Catalog Items",
-  description: "A promoted, governed catalog entry that mokuroku can sort, filter, and select. Catalog items carry a validation digest binding them to a specific confinement policy.",
+  description: "A promoted, governed catalog entry that Fairu can sort, filter, and select. Catalog items carry a validation digest binding them to a specific confinement policy.",
   primaryKeyPropertyApiName: "catalogItemId",
   titlePropertyApiName: "catalogItemId",
   properties: {
@@ -29,7 +29,7 @@ export const objConfinementPolicy = defineObject({
   apiName: "ConfinementPolicy",
   displayName: "Confinement Policy",
   pluralDisplayName: "Confinement Policies",
-  description: "A policy document (backed by files-confinement.edn) that constrains what a browse session may read, write, or execute within the app-fairu domain.",
+  description: "A policy document that constrains what a Fairu browse session may read, write, or execute within the app-fairu domain.",
   primaryKeyPropertyApiName: "policyId",
   titlePropertyApiName: "policyId",
   properties: {
@@ -49,7 +49,7 @@ export const objConformanceTestSuite = defineObject({
   apiName: "ConformanceTestSuite",
   displayName: "Conformance Test Suite",
   pluralDisplayName: "Conformance Test Suites",
-  description: "A versioned suite of conformance tests (e.g., bounded_conformance.kotoba, confinement_parity_test.cljk) that validates policy enforcement and confinement parity.",
+  description: "A versioned suite of conformance tests that validates Fairu policy enforcement and confinement behavior.",
   primaryKeyPropertyApiName: "suiteId",
   titlePropertyApiName: "suiteId",
   properties: {
