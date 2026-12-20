@@ -4,7 +4,6 @@
 // app-hozon, app-fairu and app-shashin; domain data comes from constants.mts
 // and domain.mts. It has no Node-only imports, so the app's WebView runs the
 // same runtime on the device (schema-summary.mts holds the file-system part).
-import { createClient, type Client } from "@osdk/client";
 import { checkConsent, evaluateConsentScope, type ConsentScope } from "./consent.mts";
 import {
   ACTION_BINDINGS,
@@ -22,7 +21,6 @@ import {
 import { ACTION_GUARDS, QUERIES } from "./domain.mts";
 import { checkQueryParams } from "./query-types.mts";
 import { ENVELOPE_PARAMS, type ActionRule, type GuardContext, type Scalar, type StoredRecord } from "./rules.mts";
-import { $Actions, $Interfaces, $Objects, $Queries, $ontologyRid } from "./sdk/dist/index.js";
 import { sha256Hex } from "./sha256.mts";
 
 const SECRET_PATTERNS = [
@@ -51,8 +49,6 @@ const FORBIDDEN_CREDENTIAL_KEYS = new Set([
 
 const GOVERNANCE_FIELDS = new Set(["egressPermitted", "executionMode", "validationDigest", "governanceStatus"]);
 const CONSENT_FIELDS = new Set(["consentReceiptId", "consentScope", "actor", "containsPersonalData"]);
-
-export { $Actions, $Interfaces, $Objects, $Queries, $ontologyRid };
 
 export interface ActionReceipt {
   readonly actionApiName: ActionApiName;
@@ -160,8 +156,6 @@ export function createDomainOsdkRuntime(options: RuntimeOptions = {}) {
     }
   }
   const receipts: ActionReceipt[] = [];
-
-  const localClient: Client = createClient("http://127.0.0.1:0", $ontologyRid, async () => "local-inprocess");
 
   const list = (objectType: string): StoredRecord[] => Array.from(stores.get(objectType)?.values() ?? []);
   const get = (objectType: string, pk: string): StoredRecord | undefined => stores.get(objectType)?.get(pk);
@@ -321,11 +315,10 @@ export function createDomainOsdkRuntime(options: RuntimeOptions = {}) {
   return {
     repo: REPO_FULL_NAME,
     ontologyRid: ONTOLOGY_RID,
-    sdkOntologyRid: $ontologyRid,
+    sdkOntologyRid: ONTOLOGY_RID,
     namespace: ONTOLOGY_NAMESPACE,
     ontologyApiName: ONTOLOGY_API_NAME,
     reservedYataversePort: RESERVED_YATAVERSE_PORT,
-    client: localClient,
     executeAction,
     submit,
     query,

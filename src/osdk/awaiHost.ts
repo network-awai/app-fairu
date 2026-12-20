@@ -42,9 +42,9 @@ export interface AwaiHost {
   pendingOpen(): Promise<ObjectRef | null>;
 }
 
-export function createAwaiHost(appId: string, options: { storage?: Storage; native?: NativeCore } = {}): AwaiHost {
+export function createAwaiHost(appId: string, options: { storage?: Storage; locks?: LockManager; native?: NativeCore } = {}): AwaiHost {
   const native = options.native ?? (globalThis as { __TAURI__?: { core?: NativeCore } }).__TAURI__?.core;
-  const shell = createHost({ appId, storage: options.storage, native });
+  const shell = createHost({ appId, storage: options.storage, locks: options.locks, native });
   return {
     shell,
     runtime: native ? "tauri-v3" : "web",

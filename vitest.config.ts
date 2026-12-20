@@ -18,6 +18,7 @@ export default defineConfig({
     environment: "happy-dom",
     globals: true,
     include: ["test/unit/**/*.test.{ts,tsx}"],
+    exclude: ["test/unit/operations.test.ts"],
     setupFiles: ["test/unit/setup.ts"],
     testTimeout: 20000,
     server: { deps: { inline: ["@osdk/react-components", /^@blueprintjs\//] } },

@@ -19,5 +19,5 @@
     "isolatedModules": true,
     "types": ["node", "vite/client", "@testing-library/jest-dom/vitest"]
   },
-  "include": ["src/**/*.ts", "src/**/*.tsx", "test/unit/**/*.ts", "test/unit/**/*.tsx", "scripts/*.mts"]
+  "include": ["src/**/*.ts", "src/**/*.tsx", "test/unit/**/*.ts", "test/unit/**/*.tsx", "scripts/*.mts", "operations/**/*.mts", "operations/**/*.ts"]
 }
